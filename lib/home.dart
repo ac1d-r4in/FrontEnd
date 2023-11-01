@@ -2,7 +2,6 @@ import 'package:cargo_hub/pages/current_orders_page.dart';
 import 'package:cargo_hub/pages/orders_map_page.dart';
 import 'package:cargo_hub/pages/user_profile_page.dart';
 import 'package:cargo_hub/pages/user_statistic_page.dart';
-import 'package:cargo_hub/src/theme/constants.dart';
 import 'package:flutter/material.dart';
 
 class HomePage extends StatefulWidget {
