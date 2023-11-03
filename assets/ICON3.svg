@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_Слой_1" data-name="Слой 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #35334c;
+      }
+
+      .cls-1, .cls-2 {
+        stroke-width: 0px;
+      }
+
+      .cls-2 {
+        fill: #f6e9d0;
+      }
+    </style>
+  </defs>
+  <g id="_Фон" data-name="Фон">
+    <rect class="cls-2" width="1000" height="1000"/>
+  </g>
+  <rect id="_Референс" data-name="Референс" class="cls-1" x="100" y="100" width="800" height="800"/>
+  <g>
+    <rect class="cls-2" x="37.5" y="100" width="125" height="800"/>
+    <rect class="cls-2" x="837.5" y="89" width="125" height="811"/>
+    <rect class="cls-2" x="237.5" y="100" width="125" height="800"/>
+    <rect class="cls-2" x="637.5" y="100" width="125" height="800"/>
+    <rect class="cls-2" x="437.5" y="100" width="125" height="800"/>
+  </g>
+  <rect class="cls-1" x="100" y="860" width="800" height="40"/>
+  <rect class="cls-2" x="761.5" y="290" width="76" height="75"/>
+  <g>
+    <rect class="cls-2" x="100" y="89" width="548" height="265"/>
+    <rect class="cls-2" x="100" y="82" width="353" height="472"/>
+    <rect class="cls-2" x="100" y="100" width="154" height="654"/>
+  </g>
+  <g>
+    <rect class="cls-2" x="562" y="354" width="76" height="75"/>
+    <rect class="cls-2" x="562" y="427" width="76" height="75"/>
+  </g>
+  <g>
+    <rect class="cls-2" x="362" y="554" width="76" height="75"/>
+    <rect class="cls-2" x="362" y="629" width="76" height="75"/>
+  </g>
+  <rect class="cls-2" x="162" y="754" width="76" height="75"/>
+  <g>
+    <polygon class="cls-1" points="838 100 838 290 763 290 763 228.03 196.02 795.02 142.98 741.98 709.97 175 648 175 648 100 838 100"/>
+    <polygon class="cls-1" points="785.33 99.64 785.69 100 784.97 100 785.33 99.64"/>
+    <polygon class="cls-1" points="838.36 152.67 838 153.03 838 152.31 838.36 152.67"/>
+  </g>
+</svg>
