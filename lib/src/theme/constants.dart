@@ -14,3 +14,8 @@ Color OnBackGroundColor = Color.fromARGB(255, 246, 233, 208);
 
 Color AccentColor = Colors.red;
 Color SupportColor = Colors.red;
+
+const String mapLabel = 'Карта';
+const String ordersLabel = 'Заказы';
+const String statisticLabel = 'Статистика';
+const String profileLabel = 'Профиль';
