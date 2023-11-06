@@ -2,6 +2,7 @@ import 'package:cargo_hub/pages/current_orders_page.dart';
 import 'package:cargo_hub/pages/orders_map_page.dart';
 import 'package:cargo_hub/pages/user_profile_page.dart';
 import 'package:cargo_hub/pages/user_statistic_page.dart';
+import 'package:cargo_hub/src/theme/constants.dart';
 import 'package:flutter/material.dart';
 
 class HomePage extends StatefulWidget {
@@ -12,7 +13,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomeState extends State<HomePage> {
-  final List<Widget> pages = [
+  final List<Widget> pages = const [
     OrdersMapPage(),
     CurrentOrdersPage(),
     UserStatisticPage(),
@@ -36,19 +37,19 @@ class _HomeState extends State<HomePage> {
           items: const [
             BottomNavigationBarItem(
               icon: Icon(Icons.map_outlined),
-              label: 'Map',
+              label: mapLabel,
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.delivery_dining_outlined),
-              label: 'Current Orders',
+              label: ordersLabel,
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.bar_chart_outlined),
-              label: 'Statistic',
+              label: statisticLabel,
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.supervised_user_circle_outlined),
-              label: 'Profile',
+              label: profileLabel,
             ),
           ],
           currentIndex: selectedIndex,
@@ -57,7 +58,6 @@ class _HomeState extends State<HomePage> {
               selectedIndex = index;
             });
           },
-          backgroundColor: Color.fromARGB(255, 246, 233, 208),
         ),
       ),
     );
