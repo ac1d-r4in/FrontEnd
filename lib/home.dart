@@ -1,9 +1,10 @@
-import 'package:cargo_hub/pages/current_orders_page.dart';
-import 'package:cargo_hub/pages/orders_map_page.dart';
-import 'package:cargo_hub/pages/user_profile_page.dart';
-import 'package:cargo_hub/pages/user_statistic_page.dart';
+import 'package:cargo_hub/pages/orders_page/current_orders_page.dart';
+import 'package:cargo_hub/pages/map_page/orders_map_page.dart';
+import 'package:cargo_hub/pages/statistics_page/main_statistics_page.dart';
+import 'package:cargo_hub/pages/profile_page/user_profile_page.dart';
 import 'package:cargo_hub/src/theme/constants.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -16,7 +17,7 @@ class _HomeState extends State<HomePage> {
   final List<Widget> pages = const [
     OrdersMapPage(),
     CurrentOrdersPage(),
-    UserStatisticPage(),
+    UserStatisticsPage(),
     UserProfilePage()
   ];
   int selectedIndex = 0;
@@ -34,21 +35,37 @@ class _HomeState extends State<HomePage> {
           topRight: Radius.circular(10.0),
         ),
         child: BottomNavigationBar(
-          items: const [
+          items: [
             BottomNavigationBarItem(
-              icon: Icon(Icons.map_outlined),
+              icon: SvgPicture.asset(
+                'assets/order_map.svg',
+                width: 50,
+                height: 50,
+              ),
               label: mapLabel,
             ),
             BottomNavigationBarItem(
-              icon: Icon(Icons.delivery_dining_outlined),
+              icon: SvgPicture.asset(
+                'assets/current_orders.svg',
+                width: 50,
+                height: 50,
+              ),
               label: ordersLabel,
             ),
             BottomNavigationBarItem(
-              icon: Icon(Icons.bar_chart_outlined),
+              icon: SvgPicture.asset(
+                'assets/statistics.svg',
+                width: 50,
+                height: 50,
+              ),
               label: statisticLabel,
             ),
             BottomNavigationBarItem(
-              icon: Icon(Icons.supervised_user_circle_outlined),
+              icon: SvgPicture.asset(
+                'assets/profile.svg',
+                width: 50,
+                height: 50,
+              ),
               label: profileLabel,
             ),
           ],
