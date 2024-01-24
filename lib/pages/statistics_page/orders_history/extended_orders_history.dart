@@ -12,7 +12,7 @@ class ExtendedStatisticsWidget extends StatefulWidget {
       _ExtendedStatisticsWidgetState();
 }
 
-bool physics = false;
+bool physics = true;
 
 class _ExtendedStatisticsWidgetState extends State<ExtendedStatisticsWidget> {
   ListView? updateOrders() {

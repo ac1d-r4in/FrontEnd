@@ -4,16 +4,27 @@ import 'package:flutter/material.dart';
 
 class UserStatisticsPage extends StatelessWidget {
   const UserStatisticsPage({super.key});
+
+  static final StatisticsPageController controller = StatisticsPageController();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: Text('Статистика'),
       ),
-      body: StatisticsWidget(),
+      body: StatisticsWidget(statisticsPageController: controller),
     );
   }
+
+  void back() {
+    if (index != 0) {
+      controller.changeWidget();
+    }
+  }
 }
+
+int index = 0;
 
 class StatisticsPageController {
   VoidCallback changeWidget = () {};
@@ -23,8 +34,9 @@ class StatisticsPageController {
 }
 
 class StatisticsWidget extends StatefulWidget {
-  StatisticsWidget({super.key});
-  final StatisticsPageController controller = StatisticsPageController();
+  final StatisticsPageController statisticsPageController;
+  StatisticsWidget({super.key, required this.statisticsPageController});
+
   late final List<Widget> statisticWidget;
 
   @override
@@ -35,16 +47,14 @@ class _StatisticsWidget extends State<StatisticsWidget> {
   @override
   void initState() {
     super.initState();
-    widget.controller.changeWidget = changeMod;
+    widget.statisticsPageController.changeWidget = changeMod;
     widget.statisticWidget = [
       BasicStatistic(
-        pagecontroller: widget.controller,
+        pagecontroller: widget.statisticsPageController,
       ),
       ExtendedStatisticsWidget()
     ];
   }
-
-  int index = 0;
 
   void changeMod() {
     setState(() {

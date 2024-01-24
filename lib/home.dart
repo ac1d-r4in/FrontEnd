@@ -72,6 +72,9 @@ class _HomeState extends State<HomePage> {
           currentIndex: selectedIndex,
           onTap: (index) {
             setState(() {
+              if (selectedIndex == index && index == 2) {
+                (pages[index] as UserStatisticsPage).back();
+              }
               selectedIndex = index;
             });
           },
