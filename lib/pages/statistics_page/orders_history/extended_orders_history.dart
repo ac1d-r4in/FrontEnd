@@ -43,7 +43,7 @@ List<OrderInfo> ordersInfo = <OrderInfo>[
 
 class ExpandingBox extends StatefulWidget{
   final OrderInfo info;
-  const ExpandingBox({required this.info});
+  const ExpandingBox({super.key, required this.info});      //???
 
   @override
   State<ExpandingBox> createState() =>
@@ -64,7 +64,8 @@ class _ExpandingBoxState extends State<ExpandingBox> {
       clientName = widget.info.clientName;
     
     return AnimatedContainer(
-      duration: const Duration(days: 7),
+      duration: const Duration(milliseconds: 500),
+      height: big ? 500 : 250,                      //!!!
       alignment: Alignment.center,
       margin: const EdgeInsets.all(10),
       padding: const EdgeInsets.all(10),
@@ -76,138 +77,57 @@ class _ExpandingBoxState extends State<ExpandingBox> {
         borderRadius: const BorderRadius.all(Radius.circular(10)),
       ),
       child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          DateFormat('Дата: dd.MM.yyyy   Время: hh:mm').format(date),
-          style: MyTemplates.defaultTextStyle.copyWith(fontSize: 18),
-          textAlign: TextAlign.left,
-        ),
-        Gap(10),
-        Text(
-          title,
-          style: MyTemplates.defaultTextStyle.copyWith(fontSize: 18, fontWeight: FontWeight.bold),
-          textAlign: TextAlign.left,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-        ),
-        Gap(10),
-        Text(
-          "Погрузка: $addrFrom",
-          style: MyTemplates.defaultTextStyle.copyWith(fontSize: 18),
-          textAlign: TextAlign.left,
-          maxLines: big ? 5 : 1,
-          overflow: TextOverflow.ellipsis,
-          softWrap: true,
-        ),
-        Gap(10),
-        Text(
-          "Разгрузка: $addrTo",
-          style: MyTemplates.defaultTextStyle.copyWith(fontSize: 18),
-          textAlign: TextAlign.left,
-          maxLines: big ? 5 : 1,
-          overflow: TextOverflow.ellipsis,
-          softWrap: true,
-        ),
-        Gap(10),
-        Text(
-          "Описание: $description\n\nЗаказчик: $clientName",
-          style: MyTemplates.defaultTextStyle.copyWith(fontSize: 18),
-          textAlign: TextAlign.left,
-          maxLines: big ? 20 : 1,
-          overflow: TextOverflow.ellipsis,
-          softWrap: true,
-        ),
-        Gap(10),
-        Center(
-          child: ElevatedButton(
-            onPressed: () {
-              setState(() {
-                big = !big;
-              });
-            },
-            child: const Text('Expand'),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Flexible(
+            child: RichText(
+              text: TextSpan(
+                text: "${DateFormat('Дата: dd.MM.yyyy   Время: hh:mm').format(date)}\n\n",
+                style: MyTemplates.defaultTextStyle,
+                children: <TextSpan>[
+                  TextSpan(text: "$title\n\n", style: MyTemplates.defaultTextStyle.copyWith(fontWeight: FontWeight.bold)),
+                  
+                  TextSpan(text: "Погрузка: ", style: MyTemplates.defaultTextStyle.copyWith(fontWeight: FontWeight.bold)),
+                  TextSpan(text: "$addrFrom\n\n"),
+
+                  TextSpan(text: "Разгрузка: ", style: MyTemplates.defaultTextStyle.copyWith(fontWeight: FontWeight.bold)),
+                  TextSpan(text: "$addrTo\n\n"),
+
+                  TextSpan(text: "Описание: ", style: MyTemplates.defaultTextStyle.copyWith(fontWeight: FontWeight.bold)),
+                  TextSpan(text: "$description\n\n"),
+
+                  TextSpan(text: "Заказчик: ", style: MyTemplates.defaultTextStyle.copyWith(fontWeight: FontWeight.bold)),
+                  TextSpan(text: clientName),
+                ]
+              ),
+            ),
           ),
-        ),
-      ],
+          const Gap(10),
+          Center(
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                fixedSize: const Size(300, 50),         //???
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(13.0),      //???
+                  side: const BorderSide(color: Color.fromRGBO(186, 186, 186, 100), width: 2.0),
+                ),
+                backgroundColor: const Color.fromRGBO(246, 233, 208, 100),
+              ),
+              onPressed: () {
+                setState(() {
+                  big = !big;
+                });
+              },
+              child: Text(big ? "Свернуть" : "Открыть полностью", style: MyTemplates.defaultTextStyle.copyWith(color: Colors.black)),
+            ),
           ),
+        ]),
     );
   }
 }
 
 class _ExtendedStatisticsWidgetState extends State<ExtendedStatisticsWidget> {
-  // Widget _makeContentOfOrder(BuildContext context, OrderInfo info){
-  //   return AnimatedContainer(
-  //     duration: const Duration(days: 7),
-  //     alignment: Alignment.center,
-  //     margin: const EdgeInsets.all(10),
-  //     padding: const EdgeInsets.all(10),
-  //     decoration: BoxDecoration(
-  //       color: const Color.fromARGB(100, 53, 51, 76),
-  //       border: Border.all(
-  //         color: Colors.white,
-  //       ),
-  //       borderRadius: const BorderRadius.all(Radius.circular(10)),
-  //     ),
-  //     child: Column(
-  //     crossAxisAlignment: CrossAxisAlignment.start,
-  //     children: [
-  //       Text(
-  //         DateFormat('Дата: dd.MM.yyyy   Время: hh:mm').format(info.date),
-  //         style: MyTemplates.defaultTextStyle.copyWith(fontSize: 18),
-  //         textAlign: TextAlign.left,
-  //       ),
-  //       Gap(10),
-  //       Text(
-  //         info.title,
-  //         style: MyTemplates.defaultTextStyle.copyWith(fontSize: 18, fontWeight: FontWeight.bold),
-  //         textAlign: TextAlign.left,
-  //         maxLines: 2,
-  //         overflow: TextOverflow.ellipsis,
-  //       ),
-  //       Gap(10),
-  //       Text(
-  //         "Погрузка: ${info.addrFrom}",
-  //         style: MyTemplates.defaultTextStyle.copyWith(fontSize: 18),
-  //         textAlign: TextAlign.left,
-  //         maxLines: physics ? 1 : 10,
-  //         overflow: TextOverflow.ellipsis,
-  //         softWrap: true,
-  //       ),
-  //       Gap(10),
-  //       Text(
-  //         "Разгрузка: ${info.addrTo}",
-  //         style: MyTemplates.defaultTextStyle.copyWith(fontSize: 18),
-  //         textAlign: TextAlign.left,
-  //         maxLines: physics ? 1 : 10,
-  //         overflow: TextOverflow.ellipsis,
-  //         softWrap: true,
-  //       ),
-  //       Gap(10),
-  //       Text(
-  //         "Описание: ${info.description}\n\nЗаказчик: ${info.clientName}",
-  //         style: MyTemplates.defaultTextStyle.copyWith(fontSize: 18),
-  //         textAlign: TextAlign.left,
-  //         maxLines: physics ? 1 : 10,
-  //         overflow: TextOverflow.ellipsis,
-  //         softWrap: true,
-  //       ),
-  //       Gap(10),
-  //       Center(
-  //         child: ElevatedButton(
-  //           onPressed: () {
-  //             print('here');
-  //             setState(() {
-  //               physics = !physics;
-  //             });
-  //           },
-  //           child: const Text('Expand'),
-  //         ),
-  //       ),
-  //     ],
-  //         ),
-  //   );
-  // }
 
   @override
   Widget build(BuildContext context) {
