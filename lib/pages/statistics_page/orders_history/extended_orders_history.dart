@@ -4,6 +4,8 @@ import 'package:cargo_hub/templates.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import 'package:gap/gap.dart';
+
 class ExtendedStatisticsWidget extends StatefulWidget {
   const ExtendedStatisticsWidget({super.key});
 
@@ -14,15 +16,11 @@ class ExtendedStatisticsWidget extends StatefulWidget {
 
 bool physics = true;
 
-class _ExtendedStatisticsWidgetState extends State<ExtendedStatisticsWidget> {
-  ListView? updateOrders() {
-    ListView ordersList = ListView();
-    List<Widget> orders = [];
-    List<OrderInfo> ordersInfo = [
+List<OrderInfo> ordersInfo = <OrderInfo>[
       OrderInfo(
           date: DateTime.now(),
           title: "Вынос квартиры 5500 3 человека (незаконно)",
-          addrFrom: "Улица Пушкина 1",
+          addrFrom: "Улица Пушкина 1 корпус блять 2 нахуй",
           addrTo: "Дом Колотушкина 2",
           description:
               "Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.",
@@ -44,402 +42,91 @@ class _ExtendedStatisticsWidgetState extends State<ExtendedStatisticsWidget> {
           description: "внутрь холодильника не заглядывать",
           clientName: "Удмурт В.В.")
     ];
-    for (int i = 0; i < ordersInfo.length; i++) {
-      AnimatedContainer(
-        duration: const Duration(milliseconds: 500),
-        alignment: Alignment.center,
-        margin: const EdgeInsets.all(10),
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: const Color.fromARGB(100, 53, 51, 76),
-          border: Border.all(
-            color: Colors.white,
+class _ExtendedStatisticsWidgetState extends State<ExtendedStatisticsWidget> {
+  Widget _makeContentOfOrder(BuildContext context, OrderInfo info){
+    return AnimatedContainer(
+      duration: const Duration(days: 7),
+      alignment: Alignment.center,
+      margin: const EdgeInsets.all(10),
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: const Color.fromARGB(100, 53, 51, 76),
+        border: Border.all(
+          color: Colors.white,
+        ),
+        borderRadius: const BorderRadius.all(Radius.circular(10)),
+      ),
+      child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          DateFormat('Дата: dd.MM.yyyy   Время: hh:mm').format(info.date),
+          style: MyTemplates.defaultTextStyle.copyWith(fontSize: 18),
+          textAlign: TextAlign.left,
+        ),
+        Gap(10),
+        Text(
+          info.title,
+          style: MyTemplates.defaultTextStyle.copyWith(fontSize: 18, fontWeight: FontWeight.bold),
+          textAlign: TextAlign.left,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+        Gap(10),
+        Text(
+          "Погрузка: ${info.addrFrom}",
+          style: MyTemplates.defaultTextStyle.copyWith(fontSize: 18),
+          textAlign: TextAlign.left,
+          maxLines: physics ? 1 : 10,
+          overflow: TextOverflow.ellipsis,
+          softWrap: true,
+        ),
+        Gap(10),
+        Text(
+          "Разгрузка: ${info.addrTo}",
+          style: MyTemplates.defaultTextStyle.copyWith(fontSize: 18),
+          textAlign: TextAlign.left,
+          maxLines: physics ? 1 : 10,
+          overflow: TextOverflow.ellipsis,
+          softWrap: true,
+        ),
+        Gap(10),
+        Text(
+          "Описание: ${info.description}\n\nЗаказчик: ${info.clientName}",
+          style: MyTemplates.defaultTextStyle.copyWith(fontSize: 18),
+          textAlign: TextAlign.left,
+          maxLines: physics ? 1 : 10,
+          overflow: TextOverflow.ellipsis,
+          softWrap: true,
+        ),
+        Gap(10),
+        Center(
+          child: ElevatedButton(
+            onPressed: () {
+              print('here');
+              setState(() {
+                physics = !physics;
+              });
+            },
+            child: const Text('Expand'),
           ),
-          borderRadius: const BorderRadius.all(Radius.circular(10)),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              DateFormat('Дата: dd.MM.yyyy   Время: hh:mm')
-                  .format(ordersInfo[i].date),
-              style: MyTemplates.defaultTextStyle.copyWith(fontSize: 18),
-              textAlign: TextAlign.left,
-            ),
-            Text(
-              ordersInfo[i].title,
-              style: MyTemplates.defaultTextStyle
-                  .copyWith(fontSize: 18, fontWeight: FontWeight.bold),
-              textAlign: TextAlign.left,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-            Center(
-              child: ElevatedButton(
-                onPressed: () {},
-                child: Text('Expend'),
-              ),
-            )
-          ],
-        ),
-      );
-    }
+      ],
+          ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    print('object');
-    return ListView(
-      physics: physics
-          ? const AlwaysScrollableScrollPhysics()
-          : const NeverScrollableScrollPhysics(),
+    return ListView.builder(
+      // physics: physics
+      //     ? const AlwaysScrollableScrollPhysics()
+      //     : const NeverScrollableScrollPhysics(),
       padding: const EdgeInsets.all(10),
-      children: [
-        AnimatedContainer(
-          duration: const Duration(milliseconds: 500),
-          alignment: Alignment.center,
-          margin: const EdgeInsets.all(10),
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: const Color.fromARGB(100, 53, 51, 76),
-            border: Border.all(
-              color: Colors.white,
-            ),
-            borderRadius: const BorderRadius.all(Radius.circular(10)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                DateFormat('Дата: dd.MM.yyyy   Время: hh:mm')
-                    .format(DateTime.now()),
-                style: MyTemplates.defaultTextStyle.copyWith(fontSize: 18),
-                textAlign: TextAlign.left,
-              ),
-              Text(
-                'Jopa',
-                style: MyTemplates.defaultTextStyle
-                    .copyWith(fontSize: 18, fontWeight: FontWeight.bold),
-                textAlign: TextAlign.left,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              Center(
-                child: ElevatedButton(
-                  onPressed: () {
-                    print('here');
-                    setState(() {
-                      physics = !physics;
-                    });
-                  },
-                  child: const Text('Expend'),
-                ),
-              )
-            ],
-          ),
-        ),
-        AnimatedContainer(
-          duration: const Duration(milliseconds: 500),
-          alignment: Alignment.center,
-          margin: const EdgeInsets.all(10),
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: const Color.fromARGB(100, 53, 51, 76),
-            border: Border.all(
-              color: Colors.white,
-            ),
-            borderRadius: const BorderRadius.all(Radius.circular(10)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                DateFormat('Дата: dd.MM.yyyy   Время: hh:mm')
-                    .format(DateTime.now()),
-                style: MyTemplates.defaultTextStyle.copyWith(fontSize: 18),
-                textAlign: TextAlign.left,
-              ),
-              Text(
-                'Jopa',
-                style: MyTemplates.defaultTextStyle
-                    .copyWith(fontSize: 18, fontWeight: FontWeight.bold),
-                textAlign: TextAlign.left,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              Center(
-                child: ElevatedButton(
-                  onPressed: () {
-                    print('here');
-                    setState(() {
-                      physics = !physics;
-                    });
-                  },
-                  child: const Text('Expend'),
-                ),
-              )
-            ],
-          ),
-        ),
-        AnimatedContainer(
-          duration: const Duration(milliseconds: 500),
-          alignment: Alignment.center,
-          margin: const EdgeInsets.all(10),
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: const Color.fromARGB(100, 53, 51, 76),
-            border: Border.all(
-              color: Colors.white,
-            ),
-            borderRadius: const BorderRadius.all(Radius.circular(10)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                DateFormat('Дата: dd.MM.yyyy   Время: hh:mm')
-                    .format(DateTime.now()),
-                style: MyTemplates.defaultTextStyle.copyWith(fontSize: 18),
-                textAlign: TextAlign.left,
-              ),
-              Text(
-                'Jopa',
-                style: MyTemplates.defaultTextStyle
-                    .copyWith(fontSize: 18, fontWeight: FontWeight.bold),
-                textAlign: TextAlign.left,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              Center(
-                child: ElevatedButton(
-                  onPressed: () {
-                    print('here');
-                    setState(() {
-                      physics = !physics;
-                    });
-                  },
-                  child: const Text('Expend'),
-                ),
-              )
-            ],
-          ),
-        ),
-        AnimatedContainer(
-          duration: const Duration(milliseconds: 500),
-          alignment: Alignment.center,
-          margin: const EdgeInsets.all(10),
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: const Color.fromARGB(100, 53, 51, 76),
-            border: Border.all(
-              color: Colors.white,
-            ),
-            borderRadius: const BorderRadius.all(Radius.circular(10)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                DateFormat('Дата: dd.MM.yyyy   Время: hh:mm')
-                    .format(DateTime.now()),
-                style: MyTemplates.defaultTextStyle.copyWith(fontSize: 18),
-                textAlign: TextAlign.left,
-              ),
-              Text(
-                'Jopa',
-                style: MyTemplates.defaultTextStyle
-                    .copyWith(fontSize: 18, fontWeight: FontWeight.bold),
-                textAlign: TextAlign.left,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              Center(
-                child: ElevatedButton(
-                  onPressed: () {
-                    print('here');
-                    setState(() {
-                      physics = !physics;
-                    });
-                  },
-                  child: const Text('Expend'),
-                ),
-              )
-            ],
-          ),
-        ),
-        AnimatedContainer(
-          duration: const Duration(milliseconds: 500),
-          alignment: Alignment.center,
-          margin: const EdgeInsets.all(10),
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: const Color.fromARGB(100, 53, 51, 76),
-            border: Border.all(
-              color: Colors.white,
-            ),
-            borderRadius: const BorderRadius.all(Radius.circular(10)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                DateFormat('Дата: dd.MM.yyyy   Время: hh:mm')
-                    .format(DateTime.now()),
-                style: MyTemplates.defaultTextStyle.copyWith(fontSize: 18),
-                textAlign: TextAlign.left,
-              ),
-              Text(
-                'Jopa',
-                style: MyTemplates.defaultTextStyle
-                    .copyWith(fontSize: 18, fontWeight: FontWeight.bold),
-                textAlign: TextAlign.left,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              Center(
-                child: ElevatedButton(
-                  onPressed: () {
-                    print('here');
-                    setState(() {
-                      physics = !physics;
-                    });
-                  },
-                  child: const Text('Expend'),
-                ),
-              )
-            ],
-          ),
-        ),
-        AnimatedContainer(
-          duration: const Duration(milliseconds: 500),
-          alignment: Alignment.center,
-          margin: const EdgeInsets.all(10),
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: const Color.fromARGB(100, 53, 51, 76),
-            border: Border.all(
-              color: Colors.white,
-            ),
-            borderRadius: const BorderRadius.all(Radius.circular(10)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                DateFormat('Дата: dd.MM.yyyy   Время: hh:mm')
-                    .format(DateTime.now()),
-                style: MyTemplates.defaultTextStyle.copyWith(fontSize: 18),
-                textAlign: TextAlign.left,
-              ),
-              Text(
-                'Jopa',
-                style: MyTemplates.defaultTextStyle
-                    .copyWith(fontSize: 18, fontWeight: FontWeight.bold),
-                textAlign: TextAlign.left,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              Center(
-                child: ElevatedButton(
-                  onPressed: () {
-                    print('here');
-                    setState(() {
-                      physics = !physics;
-                    });
-                  },
-                  child: const Text('Expend'),
-                ),
-              )
-            ],
-          ),
-        ),
-        AnimatedContainer(
-          duration: const Duration(milliseconds: 500),
-          alignment: Alignment.center,
-          margin: const EdgeInsets.all(10),
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: const Color.fromARGB(100, 53, 51, 76),
-            border: Border.all(
-              color: Colors.white,
-            ),
-            borderRadius: const BorderRadius.all(Radius.circular(10)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                DateFormat('Дата: dd.MM.yyyy   Время: hh:mm')
-                    .format(DateTime.now()),
-                style: MyTemplates.defaultTextStyle.copyWith(fontSize: 18),
-                textAlign: TextAlign.left,
-              ),
-              Text(
-                'Jopa',
-                style: MyTemplates.defaultTextStyle
-                    .copyWith(fontSize: 18, fontWeight: FontWeight.bold),
-                textAlign: TextAlign.left,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              Center(
-                child: ElevatedButton(
-                  onPressed: () {
-                    print('here');
-                    setState(() {
-                      physics = !physics;
-                    });
-                  },
-                  child: const Text('Expend'),
-                ),
-              )
-            ],
-          ),
-        ),
-        AnimatedContainer(
-          duration: const Duration(milliseconds: 500),
-          alignment: Alignment.center,
-          margin: const EdgeInsets.all(10),
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: const Color.fromARGB(100, 53, 51, 76),
-            border: Border.all(
-              color: Colors.white,
-            ),
-            borderRadius: const BorderRadius.all(Radius.circular(10)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                DateFormat('Дата: dd.MM.yyyy   Время: hh:mm')
-                    .format(DateTime.now()),
-                style: MyTemplates.defaultTextStyle.copyWith(fontSize: 18),
-                textAlign: TextAlign.left,
-              ),
-              Text(
-                'Jopa',
-                style: MyTemplates.defaultTextStyle
-                    .copyWith(fontSize: 18, fontWeight: FontWeight.bold),
-                textAlign: TextAlign.left,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              Center(
-                child: ElevatedButton(
-                  onPressed: () {
-                    print('here');
-                    setState(() {
-                      physics = !physics;
-                    });
-                  },
-                  child: const Text('Expend'),
-                ),
-              )
-            ],
-          ),
-        ),
-      ],
-    );
+      itemCount: ordersInfo.length,
+      itemBuilder: (BuildContext context, int index) {
+        return _makeContentOfOrder(context, ordersInfo[index]);
+      },
+      );
   }
 }
