@@ -132,9 +132,6 @@ class _ExtendedStatisticsWidgetState extends State<ExtendedStatisticsWidget> {
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      // physics: physics
-      //     ? const AlwaysScrollableScrollPhysics()
-      //     : const NeverScrollableScrollPhysics(),
       padding: const EdgeInsets.all(10),
       itemCount: ordersInfo.length,
       itemBuilder: (BuildContext context, int index) {
