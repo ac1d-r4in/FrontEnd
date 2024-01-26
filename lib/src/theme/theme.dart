@@ -13,7 +13,7 @@ ThemeData appTheme() => ThemeData(
           centerTitle: true,
           backgroundColor: PrimaryColor,
           titleTextStyle: const TextStyle(
-            color: Colors.black,
+            color: Color.fromARGB(255, 37, 33, 32),
             fontSize: 20.0,
           )),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
