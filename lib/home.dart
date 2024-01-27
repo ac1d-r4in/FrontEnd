@@ -15,12 +15,14 @@ class HomePage extends StatefulWidget {
 
 class _HomeState extends State<HomePage> {
   final List<Widget> pages = const [
+    UserProfilePage(),
     OrdersMapPage(),
     CurrentOrdersPage(),
-    UserStatisticsPage(),
-    UserProfilePage()
+    UserStatisticsPage()
   ];
   int selectedIndex = 0;
+
+  double iconSize = navigationBarHeight * 0.5;
 
   @override
   Widget build(BuildContext context) {
@@ -34,50 +36,53 @@ class _HomeState extends State<HomePage> {
           topLeft: Radius.circular(10.0),
           topRight: Radius.circular(10.0),
         ),
-        child: BottomNavigationBar(
-          items: [
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(
-                'assets/order_map.svg',
-                width: 50,
-                height: 50,
+        child: SizedBox(
+          height: navigationBarHeight,
+          child: BottomNavigationBar(
+            items: [
+              BottomNavigationBarItem(
+                icon: SvgPicture.asset(
+                  'assets/profile.svg',
+                  width: iconSize,
+                  height: iconSize,
+                ),
+                label: profileLabel,
               ),
-              label: mapLabel,
-            ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(
-                'assets/current_orders.svg',
-                width: 50,
-                height: 50,
+              BottomNavigationBarItem(
+                icon: SvgPicture.asset(
+                  'assets/order_map.svg',
+                  width: iconSize,
+                  height: iconSize,
+                ),
+                label: mapLabel,
               ),
-              label: ordersLabel,
-            ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(
-                'assets/statistics.svg',
-                width: 50,
-                height: 50,
+              BottomNavigationBarItem(
+                icon: SvgPicture.asset(
+                  'assets/current_orders.svg',
+                  width: iconSize,
+                  height: iconSize,
+                ),
+                label: ordersLabel,
               ),
-              label: statisticLabel,
-            ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(
-                'assets/profile.svg',
-                width: 50,
-                height: 50,
+              BottomNavigationBarItem(
+                icon: SvgPicture.asset(
+                  'assets/statistics.svg',
+                  width: iconSize,
+                  height: iconSize,
+                ),
+                label: statisticLabel,
               ),
-              label: profileLabel,
-            ),
-          ],
-          currentIndex: selectedIndex,
-          onTap: (index) {
-            setState(() {
-              if (selectedIndex == index && index == 2) {
-                (pages[index] as UserStatisticsPage).back();
-              }
-              selectedIndex = index;
-            });
-          },
+            ],
+            currentIndex: selectedIndex,
+            onTap: (index) {
+              setState(() {
+                if (selectedIndex == index && index == 3) {
+                  (pages[index] as UserStatisticsPage).back();
+                }
+                selectedIndex = index;
+              });
+            },
+          ),
         ),
       ),
     );

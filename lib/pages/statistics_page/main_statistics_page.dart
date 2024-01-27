@@ -1,5 +1,6 @@
 import 'package:cargo_hub/pages/statistics_page/basic_statistics/basic_statistics_widget.dart';
-import 'package:cargo_hub/pages/statistics_page/orders_history/extended_orders_history.dart';
+import 'package:cargo_hub/pages/statistics_page/orders_history/expanded_orders_history.dart';
+import 'package:cargo_hub/src/theme/constants.dart';
 import 'package:flutter/material.dart';
 
 class UserStatisticsPage extends StatelessWidget {
@@ -11,6 +12,7 @@ class UserStatisticsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: appBarHeight,
         title: Text('Статистика'),
       ),
       body: StatisticsWidget(statisticsPageController: controller),
@@ -52,7 +54,7 @@ class _StatisticsWidget extends State<StatisticsWidget> {
       BasicStatistic(
         pagecontroller: widget.statisticsPageController,
       ),
-      ExtendedStatisticsWidget()
+      ExpandedStatisticsWidget()
     ];
   }
 

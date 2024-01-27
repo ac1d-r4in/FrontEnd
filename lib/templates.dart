@@ -13,7 +13,7 @@ class MyTemplates {
 
   static const TextStyle defaultTextStyle = TextStyle(
       fontFamily: 'Arial',
-      fontSize: 20,
+      fontSize: 18,
       color: Colors.white,
     );
 
