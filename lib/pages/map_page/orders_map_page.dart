@@ -1,3 +1,4 @@
+import 'package:cargo_hub/src/theme/constants.dart';
 import 'package:flutter/material.dart';
 
 class OrdersMapPage extends StatelessWidget {
@@ -7,6 +8,7 @@ class OrdersMapPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: appBarHeight,
         title: Text('Карта заказов'),
       ),
       body: Container(),

@@ -4,7 +4,6 @@ import 'package:cargo_hub/pages/statistics_page/main_statistics_page.dart';
 import 'package:cargo_hub/pages/profile_page/user_profile_page.dart';
 import 'package:cargo_hub/src/theme/constants.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -39,38 +38,25 @@ class _HomeState extends State<HomePage> {
         child: SizedBox(
           height: navigationBarHeight,
           child: BottomNavigationBar(
-            items: [
+            showSelectedLabels: false,
+            selectedItemColor: AccentColor,
+            selectedIconTheme: const IconThemeData(size: 28),
+            items: const [
               BottomNavigationBarItem(
-                icon: SvgPicture.asset(
-                  'assets/profile.svg',
-                  width: iconSize,
-                  height: iconSize,
-                ),
-                label: profileLabel,
+                icon: Icon(Icons.person_outlined),
+                label: '',
               ),
               BottomNavigationBarItem(
-                icon: SvgPicture.asset(
-                  'assets/order_map.svg',
-                  width: iconSize,
-                  height: iconSize,
-                ),
-                label: mapLabel,
+                icon: Icon(Icons.map_outlined),
+                label: '',
               ),
               BottomNavigationBarItem(
-                icon: SvgPicture.asset(
-                  'assets/current_orders.svg',
-                  width: iconSize,
-                  height: iconSize,
-                ),
-                label: ordersLabel,
+                icon: Icon(Icons.description_outlined),
+                label: '',
               ),
               BottomNavigationBarItem(
-                icon: SvgPicture.asset(
-                  'assets/statistics.svg',
-                  width: iconSize,
-                  height: iconSize,
-                ),
-                label: statisticLabel,
+                icon: Icon(Icons.bar_chart_outlined),
+                label: '',
               ),
             ],
             currentIndex: selectedIndex,

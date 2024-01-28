@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     screenHeight = MediaQuery.of(context).size.height;
     screenWidth = MediaQuery.of(context).size.width;
-    navigationBarHeight = screenHeight * 0.09;
+    navigationBarHeight = screenHeight * 0.07;
     appBarHeight = screenHeight * 0.05;
     return MaterialApp(
       debugShowCheckedModeBanner: false,
