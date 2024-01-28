@@ -1,3 +1,5 @@
+// ignore_for_file: constant_identifier_names, non_constant_identifier_names
+
 import 'package:flutter/material.dart';
 
 const LargeTextSize = 26.0;
@@ -7,13 +9,13 @@ const BodyTextSize = 16.0;
 //const String FontNameDefault = 'PoiterOne';
 //const String FontNameTitle = 'Montserrat';
 
-Color PrimaryColor = Color.fromARGB(255, 107, 177, 173);
-Color SecondaryColor = Color.fromARGB(255, 37, 33, 32);
-Color BackgroundColor = Color.fromARGB(255, 11, 20, 19);
-Color OnBackGroundColor = Color.fromARGB(255, 107, 177, 173);
+Color PrimaryColor = Color(0xFF6BB1AD);
+Color SecondaryColor = Color(0xFF252120);
+Color BackgroundColor = Color(0xFF0B1413);
+Color OnBackGroundColor = Color(0xFF293745);
 
-Color AccentColor = Color.fromARGB(255, 255, 254, 254);
-Color SupportColor = Color.fromARGB(255, 255, 254, 254);
+Color AccentColor = Color(0xFFFFFEFE);
+Color SupportColor = Color(0xFFFFFEFE);
 
 const String mapLabel = 'Карта';
 const String ordersLabel = 'Заказы';

@@ -1,6 +1,6 @@
 import 'package:cargo_hub/pages/current_orders_page.dart';
 import 'package:cargo_hub/pages/orders_map_page.dart';
-import 'package:cargo_hub/pages/user_profile_page.dart';
+import 'package:cargo_hub/pages/profile_page/user_profile_page.dart';
 import 'package:cargo_hub/pages/user_statistic_page.dart';
 import 'package:cargo_hub/src/theme/constants.dart';
 import 'package:flutter/material.dart';
@@ -40,7 +40,7 @@ class _HomeState extends State<HomePage> {
               label: mapLabel,
             ),
             BottomNavigationBarItem(
-              icon: Icon(Icons.delivery_dining_outlined),
+              icon: Icon(Icons.departure_board_outlined),
               label: ordersLabel,
             ),
             BottomNavigationBarItem(
@@ -48,7 +48,7 @@ class _HomeState extends State<HomePage> {
               label: statisticLabel,
             ),
             BottomNavigationBarItem(
-              icon: Icon(Icons.supervised_user_circle_outlined),
+              icon: Icon(Icons.person),
               label: profileLabel,
             ),
           ],
