@@ -19,3 +19,8 @@ const String mapLabel = 'Карта';
 const String ordersLabel = 'Заказы';
 const String statisticLabel = 'Статистика';
 const String profileLabel = 'Профиль';
+
+late double screenHeight;
+late double screenWidth;
+late double navigationBarHeight;
+late double appBarHeight;

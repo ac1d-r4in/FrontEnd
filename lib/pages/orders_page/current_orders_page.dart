@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 
-class UserStatisticPage extends StatelessWidget {
-  const UserStatisticPage({super.key});
+//член бомжа
+
+class CurrentOrdersPage extends StatelessWidget {
+  const CurrentOrdersPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Статистика'),
+        title: Text('Текущие заказы'),
       ),
       body: Container(),
     );

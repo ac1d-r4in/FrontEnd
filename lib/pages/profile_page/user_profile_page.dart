@@ -1,3 +1,4 @@
+import 'package:cargo_hub/src/theme/constants.dart';
 import 'package:flutter/material.dart';
 
 class UserProfilePage extends StatelessWidget {
@@ -7,9 +8,13 @@ class UserProfilePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: appBarHeight,
         title: Text('Профиль'),
       ),
-      body: Container(),
+      body: Container(
+        color: Colors.red,
+        height: screenHeight - appBarHeight - navigationBarHeight,
+      ),
     );
   }
 }
