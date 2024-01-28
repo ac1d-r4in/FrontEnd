@@ -1,4 +1,5 @@
 import 'package:cargo_hub/home.dart';
+import 'package:cargo_hub/src/theme/constants.dart';
 import 'package:cargo_hub/src/theme/theme.dart';
 import 'package:flutter/material.dart';
 
@@ -12,6 +13,10 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
+    screenHeight = MediaQuery.of(context).size.height;
+    screenWidth = MediaQuery.of(context).size.width;
+    navigationBarHeight = screenHeight * 0.07;
+    appBarHeight = screenHeight * 0.05;
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: appTheme(),
