@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'scroll_controller.dart';
 
+import 'package:easy_image_viewer/easy_image_viewer.dart';
 import 'package:gap/gap.dart';
 
 class ExpandingBox extends StatefulWidget {
@@ -22,8 +23,16 @@ class ExpandingBox extends StatefulWidget {
 
 class _ExpandingBoxState extends State<ExpandingBox> {
   double expandedMargin = screenHeight * 0.01;
-
   bool isExpand = false;
+
+  GestureDetector wrapImageInGestDet(Image img){
+    return GestureDetector(
+      child: img,
+      onTap: (){
+        showImageViewer(context, img.image, swipeDismissible: true);
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +42,7 @@ class _ExpandingBoxState extends State<ExpandingBox> {
         addrTo = widget.info.addrTo,
         description = widget.info.description,
         clientName = widget.info.clientName;
-    List<Image> images = widget.info.images;
+    List<GestureDetector> image_gestdects = widget.info.images.map((e) => wrapImageInGestDet(e)).toList();
     ScrollController listViewScroll = ScrollController();
     PageController imageCarouselSwipe = PageController();
 
@@ -103,7 +112,7 @@ class _ExpandingBoxState extends State<ExpandingBox> {
                     height: 300,  //!!!
                       child: PageView(
                         controller: imageCarouselSwipe,
-                        children: images,
+                        children: image_gestdects,
                       ),
                   ),
               ])),
