@@ -27,5 +27,10 @@ ThemeData appTheme() => ThemeData(
     scaffoldBackgroundColor: BackgroundColor,
     elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-      elevation: 0,
-    )));
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10.0),
+              side: BorderSide(color: PrimaryColor, width: 2.0),
+            ),
+            backgroundColor: PrimaryColor,
+    )),
+);
