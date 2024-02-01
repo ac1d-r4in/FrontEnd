@@ -38,6 +38,7 @@ dependencies:
   intl: ^0.18.1
   flutter_svg: ^2.0.9
   gap: ^3.0.1
+  flutter_osm_plugin: ^0.70.4
 
 dev_dependencies:
   flutter_test:
@@ -69,6 +70,7 @@ flutter:
     - assets/order_map.svg
     - assets/profile.svg
     - assets/statistics.svg
+    - assets/test.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware
