@@ -1,5 +1,5 @@
 import 'package:cargo_hub/widgets/refresh_widget.dart';
-import 'package:cargo_hub/widgets/not_expanding_box.dart';
+import 'package:cargo_hub/widgets/small_order_box.dart';
 import 'package:cargo_hub/templates.dart';
 import 'package:cargo_hub/src/theme/constants.dart';
 
@@ -51,8 +51,9 @@ class _CurrentOrdersPageState extends State<CurrentOrdersPage> {
             physics: const BouncingScrollPhysics(),
             itemCount: MyTemplates.ordersInfo.length,
             itemBuilder: (BuildContext context, int index) {
-              return NotExpandingBox(
+              return SmallOrderBox(
                 info: MyTemplates.ordersInfo[index],
+                isCurrentOrder: true,
               );
             },
           ),

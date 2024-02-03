@@ -1,0 +1,178 @@
+import 'package:cargo_hub/src/theme/constants.dart';
+import 'package:cargo_hub/templates.dart';
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+
+import 'package:gap/gap.dart';
+
+class FullScreenImage extends StatelessWidget {
+  final Image img;
+
+  const FullScreenImage({super.key, required this.img});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black87,
+      body: GestureDetector(
+        child: Center(
+          child: Hero(
+            tag: 'fullscreen-img',
+            child: img,
+          ),
+        ),
+        onTap: () {
+          Navigator.pop(context);
+        },
+      ),
+    );
+  }
+}
+
+class BigOrderBox extends StatefulWidget {
+  final OrderInfo info;
+  final bool isCurrentOrder;
+  const BigOrderBox(
+      {super.key,
+      required this.info,
+      required this.isCurrentOrder,
+      });
+
+  @override
+  State<BigOrderBox> createState() => _ExpandingBoxState();
+}
+
+class _ExpandingBoxState extends State<BigOrderBox> {
+
+  GestureDetector wrapImageInGestDet(Image img){
+    return GestureDetector(
+      child: SizedBox(
+        height: 50,
+        width: 50,
+        child: img
+        ),
+      onTap: (){
+        Navigator.push(context, MaterialPageRoute(builder: (_){
+          return FullScreenImage(img: img);
+        }));
+      },
+    );
+  }
+
+  Widget buttonArray(){
+    return widget.isCurrentOrder
+      ? Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              IconButton(onPressed: (){}, icon: const Icon(Icons.question_mark), color: PrimaryColor),
+              IconButton(onPressed: (){}, icon: const Icon(Icons.photo_camera), color: PrimaryColor),
+              IconButton(onPressed: (){}, icon: const Icon(Icons.call), color: PrimaryColor),
+              IconButton(onPressed: (){}, icon: const Icon(Icons.arrow_back), color: PrimaryColor),
+            ],
+          ),
+          const Gap(10),
+          ElevatedButton(onPressed: (){}, child: Text("Завершить заказ", style: MyTemplates.defaultTextStyle.copyWith(color: Colors.black),))
+        ],
+      )
+      : ElevatedButton(onPressed: (){}, child: Text("Назад", style: MyTemplates.defaultTextStyle.copyWith(color: Colors.black),));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    DateTime date = widget.info.date;
+    String title = widget.info.title,
+        addrFrom = widget.info.addrFrom,
+        addrTo = widget.info.addrTo,
+        description = widget.info.description,
+        clientName = widget.info.clientName;
+    
+    ScrollController listViewScroll = ScrollController(),
+      imageListScroll = ScrollController();
+    double expandedMargin = screenHeight * 0.01;
+    List<GestureDetector> imageFulls = widget.info.images.map((e) => wrapImageInGestDet(e)).toList();
+
+    return Container(
+      height: screenHeight - 2 * appBarHeight - navigationBarHeight - 1 * expandedMargin,
+      alignment: Alignment.center,
+      //margin: EdgeInsets.all(expandedMargin),
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: const Color.fromARGB(100, 53, 51, 76),
+        border: Border.all(
+          color: Colors.white,
+        ),
+        borderRadius: const BorderRadius.all(Radius.circular(10)),
+      ),
+      child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: ListView(
+                controller: listViewScroll,
+                shrinkWrap: true,
+                primary: false,
+                physics: const BouncingScrollPhysics(),
+                children: [
+                  RichText(
+                    softWrap: true,
+                    overflow: TextOverflow.fade,
+                    text: TextSpan(
+                        text:
+                            "${DateFormat('Дата: dd.MM.yyyy   Время: hh:mm').format(date)}\n\n",
+                        style: MyTemplates.defaultTextStyle,
+                        children: <TextSpan>[
+                          TextSpan(
+                              text: "$title\n\n",
+                              style: MyTemplates.defaultTextStyle
+                                  .copyWith(fontWeight: FontWeight.bold)),
+                          TextSpan(
+                              text: "Погрузка: ",
+                              style: MyTemplates.defaultTextStyle
+                                  .copyWith(fontWeight: FontWeight.bold)),
+                          TextSpan(text: "$addrFrom\n\n"),
+                          TextSpan(
+                              text: "Разгрузка: ",
+                              style: MyTemplates.defaultTextStyle
+                                  .copyWith(fontWeight: FontWeight.bold)),
+                          TextSpan(text: "$addrTo\n\n"),
+                          TextSpan(
+                              text: "Описание: ",
+                              style: MyTemplates.defaultTextStyle
+                                  .copyWith(fontWeight: FontWeight.bold)),
+                          TextSpan(text: "$description\n\n"),
+                          TextSpan(
+                              text: "Заказчик: ",
+                              style: MyTemplates.defaultTextStyle
+                                  .copyWith(fontWeight: FontWeight.bold)),
+                          TextSpan(text: clientName),
+                        ]),
+                    ),                  
+              ])),
+            const Gap(10),
+            imageFulls.isNotEmpty
+              ? Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text("Прикрепленные фотографии:", style: MyTemplates.defaultTextStyle.copyWith(fontWeight: FontWeight.bold)),
+                  SizedBox(
+                    height: 100,  //!!!
+                      child: ListView(
+                        scrollDirection: Axis.horizontal,
+                        controller: imageListScroll,
+                        children: imageFulls,
+                      ),
+                  ),
+                ],
+              )
+              : const Gap(0),
+            const Gap(10),
+            Center(
+              child: buttonArray(),
+            ),
+          ]),
+    );
+  }
+}

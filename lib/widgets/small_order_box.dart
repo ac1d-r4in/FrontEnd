@@ -1,13 +1,16 @@
 import 'package:cargo_hub/templates.dart';
+import 'big_order_box.dart';
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:gap/gap.dart';
 
-class NotExpandingBox extends StatelessWidget{
+class SmallOrderBox extends StatelessWidget{
   final OrderInfo info;
-  const NotExpandingBox({
+  final bool isCurrentOrder;
+  const SmallOrderBox({
     super.key,
+    required this.isCurrentOrder,
     required this.info,
   });
 
@@ -51,7 +54,27 @@ class NotExpandingBox extends StatelessWidget{
         Center(
           child: ElevatedButton(
             onPressed: () {
-              //передаем info
+              // Navigator.push(context, MaterialPageRoute(builder: (BuildContext context) {
+              //   return Scaffold(
+              //     appBar: AppBar(
+              //       toolbarHeight: appBarHeight,
+              //       title: const Text('---'),
+              //     ),
+              //     body: BigOrderBox(info: info, back: (){
+              //       Navigator.pop(context);
+              //     }),
+              //   );
+              // }));
+              Navigator.push(context, MaterialPageRoute<void>(
+                builder: (BuildContext context) {
+                  return Scaffold(
+                    appBar: AppBar(title: const Text('My Page')),
+                    body: Center(
+                      child: BigOrderBox(info: info, isCurrentOrder: isCurrentOrder),
+                    ),
+                  );
+                },
+              ));
             },
             child: Text("Показать полностью",
                 style: MyTemplates.defaultTextStyle
