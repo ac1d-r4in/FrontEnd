@@ -13,7 +13,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomeState extends State<HomePage> {
-  final List<Widget> pages = const [
+  List<Widget> pages = [
     UserProfilePage(),
     OrdersMapPage(),
     CurrentOrdersPage(),
