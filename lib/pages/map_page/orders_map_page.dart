@@ -1,7 +1,4 @@
 import 'dart:async';
-
-import 'dart:async';
-
 import 'package:cargo_hub/src/theme/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
