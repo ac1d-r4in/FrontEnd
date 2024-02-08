@@ -65,7 +65,7 @@ class SmallOrderBox extends StatelessWidget{
               //     }),
               //   );
               // }));
-              Navigator.push(context, MaterialPageRoute<void>(
+              Navigator.push(context, MaterialPageRoute(
                 builder: (BuildContext context) {
                   return Scaffold(
                     appBar: AppBar(title: const Text('My Page')),

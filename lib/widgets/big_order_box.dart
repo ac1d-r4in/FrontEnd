@@ -1,33 +1,13 @@
 import 'package:cargo_hub/src/theme/constants.dart';
 import 'package:cargo_hub/templates.dart';
+import 'full_screen_image.dart';
+import 'photo_widget.dart';
+
+import 'package:camera/camera.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-
 import 'package:gap/gap.dart';
-
-class FullScreenImage extends StatelessWidget {
-  final Image img;
-
-  const FullScreenImage({super.key, required this.img});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.black87,
-      body: GestureDetector(
-        child: Center(
-          child: Hero(
-            tag: 'fullscreen-img',
-            child: img,
-          ),
-        ),
-        onTap: () {
-          Navigator.pop(context);
-        },
-      ),
-    );
-  }
-}
 
 class BigOrderBox extends StatefulWidget {
   final OrderInfo info;
@@ -66,10 +46,57 @@ class _ExpandingBoxState extends State<BigOrderBox> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              IconButton(onPressed: (){}, icon: const Icon(Icons.question_mark), color: PrimaryColor),
-              IconButton(onPressed: (){}, icon: const Icon(Icons.photo_camera), color: PrimaryColor),
-              IconButton(onPressed: (){}, icon: const Icon(Icons.call), color: PrimaryColor),
-              IconButton(onPressed: (){}, icon: const Icon(Icons.arrow_back), color: PrimaryColor),
+              IconButton(onPressed: (){
+                //на страницу чата с поддержкой
+              }, icon: const Icon(Icons.question_mark), color: PrimaryColor),
+              IconButton(onPressed: () async {
+                WidgetsFlutterBinding.ensureInitialized();  //?
+                final cameras = await availableCameras();
+
+                Image? newImg = await Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context){ //ему не нрав асинк, но как иначе?
+                  return TakePictureScreen(camera: cameras.first);
+                }));
+
+                if(newImg != null){
+                  setState(() {
+                    widget.info.images.add(newImg);
+                  });
+                }
+              }, icon: const Icon(Icons.photo_camera), color: PrimaryColor),
+              IconButton(onPressed: () {
+                String num = widget.info.clientNumber;
+                showDialog(
+                  context: context,
+                  builder: (BuildContext context) {
+                    return AlertDialog(
+                      title: const Text("Звонок заказчику"),
+                      content: Text("Позвонить заказчику по номеру $num?"),
+                      actions: [
+                        TextButton(
+                          child: const Text("Отмена"),
+                          onPressed:  () {},
+                        ),
+                        TextButton(
+                          child: const Text("Позвонить"),
+                          onPressed:  () async {
+                            launchCaller() async {
+                              const url = "tel:+79817085783";   
+                              if (await canLaunch(url)) {
+                                await launch(url);
+                              } else {
+                                throw 'Could not launch $url';
+                              }
+                            }
+                            launchCaller();
+                            //нужно разрешение на доступ к звонкам?
+                          },
+                        ),
+                      ],
+                    );
+                  },
+                );
+              }, icon: const Icon(Icons.call), color: PrimaryColor),
+              IconButton(onPressed: (){Navigator.pop(context);}, icon: const Icon(Icons.arrow_back), color: PrimaryColor),
             ],
           ),
           const Gap(10),
@@ -91,7 +118,7 @@ class _ExpandingBoxState extends State<BigOrderBox> {
     ScrollController listViewScroll = ScrollController(),
       imageListScroll = ScrollController();
     double expandedMargin = screenHeight * 0.01;
-    List<GestureDetector> imageFulls = widget.info.images.map((e) => wrapImageInGestDet(e)).toList();
+    List<Widget> imageFulls = widget.info.images.map((e) => Row(children: [wrapImageInGestDet(e), const Gap(1)])).toList();
 
     return Container(
       height: screenHeight - 2 * appBarHeight - navigationBarHeight - 1 * expandedMargin,
@@ -157,6 +184,7 @@ class _ExpandingBoxState extends State<BigOrderBox> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text("Прикрепленные фотографии:", style: MyTemplates.defaultTextStyle.copyWith(fontWeight: FontWeight.bold)),
+                  const Gap(5),
                   SizedBox(
                     height: 100,  //!!!
                       child: ListView(

@@ -39,6 +39,10 @@ dependencies:
   flutter_svg: ^2.0.9
   gap: ^3.0.1
   easy_image_viewer: ^1.4.0
+  url_launcher: ^6.2.4
+  camera: ^0.10.5+9
+  path_provider: ^2.1.2
+  path: ^1.8.3
 
 dev_dependencies:
   flutter_test:
