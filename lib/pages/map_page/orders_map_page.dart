@@ -2,9 +2,12 @@ import 'dart:async';
 import 'package:cargo_hub/src/theme/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
+import 'package:flutter_map_marker_cluster/flutter_map_marker_cluster.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:location/location.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+class Data {}
 
 // class MapWidgetController {
 //   MapController mapController = MapController();
@@ -223,6 +226,29 @@ class _MapWidgetState extends State<MapWidget> {
   //Геолоктор
   Location location = Location();
 
+  late List<Marker> orders;
+
+  Widget orderMarker = Stack(
+    children: <Widget>[
+      Positioned.fill(
+        child: Container(
+          margin: const EdgeInsets.only(
+              left: 6,
+              right: 0,
+              bottom: 0,
+              top: 6), // Modify this till it fills the color properly
+          color: Colors.cyan[200],
+        ),
+      ),
+      const Icon(
+        Icons.unarchive_outlined,
+        size: 36,
+        color: Color(0xFF0B1413),
+        fill: 1,
+      )
+    ],
+  );
+
   //Инициализация виджета карты
   @override
   void initState() {
@@ -251,11 +277,12 @@ class _MapWidgetState extends State<MapWidget> {
                         right: 5,
                         bottom: 6,
                         top: 6), // Modify this till it fills the color properly
-                    color: PrimaryColor,
+                    color: Colors.cyan[300],
                     child: const Text(
                       'SL',
                       textAlign: TextAlign.justify,
-                      style: TextStyle(fontFamily: 'Magnolia'),
+                      style: TextStyle(
+                          fontFamily: 'Magnolia', color: Colors.black),
                     ), // Color
                   ),
                 ),
@@ -270,6 +297,16 @@ class _MapWidgetState extends State<MapWidget> {
       });
     });
 
+    orders = [
+      Marker(point: LatLng(59.933719, 30.276317), child: orderMarker),
+      Marker(point: LatLng(59.939955, 30.299503), child: orderMarker),
+      Marker(point: LatLng(59.924623, 30.341334), child: orderMarker),
+      Marker(point: LatLng(59.955273, 30.386893), child: orderMarker),
+      Marker(point: LatLng(59.981666, 30.315554), child: orderMarker),
+      Marker(point: LatLng(60.006383, 30.273972), child: orderMarker),
+      Marker(point: LatLng(59.979681, 30.208539), child: orderMarker),
+    ];
+
     super.initState();
   }
 
@@ -282,6 +319,48 @@ class _MapWidgetState extends State<MapWidget> {
         TileLayer(
           urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
           userAgentPackageName: 'com.example.app',
+        ),
+        MarkerClusterLayerWidget(
+          options: MarkerClusterLayerOptions(
+            onMarkerTap: (p0) {
+              print('marker taped');
+            },
+            maxClusterRadius: 60,
+            size: const Size(40, 40),
+            markers: orders,
+            builder: (context, markers) {
+              return Stack(
+                children: <Widget>[
+                  Positioned(
+                    left: 31,
+                    bottom: 24,
+                    child: Text(
+                      markers.length.toString(),
+                      style: const TextStyle(
+                          color: Colors.black, fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  Positioned.fill(
+                    child: Container(
+                      alignment: Alignment.topRight,
+                      // padding: const EdgeInsets.only(
+                      //     left: 26, right: 0, bottom: 0, top: 0),
+                      margin: const EdgeInsets.only(
+                          left: 6, right: 10, bottom: 10, top: 6),
+                      color: Colors.cyan[200],
+                      // Color
+                    ),
+                  ),
+                  const Icon(
+                    Icons.unarchive_outlined,
+                    size: 36,
+                    color: Color(0xFF0B1413),
+                    fill: 1,
+                  )
+                ],
+              );
+            },
+          ),
         ),
         MarkerLayer(markers: [userMarker]),
         RichAttributionWidget(
@@ -353,7 +432,7 @@ class _MapFilterWidgetState extends State<MapFilterWidget> {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 250),
       margin: const EdgeInsets.all(20),
-      height: isExpanded ? screenHeight / 2 : 50,
+      height: isExpanded ? 300 : 50,
       width: isExpanded ? screenWidth : 50,
       decoration: BoxDecoration(
         color: PrimaryColor,
@@ -397,34 +476,37 @@ class _MapFilterWidgetState extends State<MapFilterWidget> {
                       children: [
                         Container(
                           margin:
-                              EdgeInsets.only(top: 50, left: 10, bottom: 25),
+                              EdgeInsets.only(top: 50, left: 10, bottom: 20),
                           child: Text(
                             'Количество грузчиков',
-                            style: TextStyle(color: Colors.black),
+                            style: TextStyle(color: Colors.black, fontSize: 15),
                           ),
                         ),
                         Container(
                           margin:
-                              EdgeInsets.only(top: 50, right: 10, bottom: 25),
+                              EdgeInsets.only(top: 50, right: 10, bottom: 20),
                           child: DropdownButton(
                             dropdownColor: Colors.white,
                             items: const [
                               DropdownMenuItem(
                                   child: Text(
                                     'Без грузчиков',
-                                    style: TextStyle(color: Colors.black),
+                                    style: TextStyle(
+                                        color: Colors.black, fontSize: 15),
                                   ),
                                   value: 0),
                               DropdownMenuItem(
                                   child: Text(
                                     '1 грузчик',
-                                    style: TextStyle(color: Colors.black),
+                                    style: TextStyle(
+                                        color: Colors.black, fontSize: 15),
                                   ),
                                   value: 1),
                               DropdownMenuItem(
                                   child: Text(
                                     '2 грузчика',
-                                    style: TextStyle(color: Colors.black),
+                                    style: TextStyle(
+                                        color: Colors.black, fontSize: 15),
                                   ),
                                   value: 2)
                             ],
@@ -438,28 +520,30 @@ class _MapFilterWidgetState extends State<MapFilterWidget> {
                       children: [
                         Container(
                           margin:
-                              EdgeInsets.only(top: 50, left: 10, bottom: 25),
+                              EdgeInsets.only(top: 20, left: 10, bottom: 20),
                           child: Text(
                             'Разборка',
-                            style: TextStyle(color: Colors.black),
+                            style: TextStyle(color: Colors.black, fontSize: 15),
                           ),
                         ),
                         Container(
                           margin:
-                              EdgeInsets.only(top: 50, right: 10, bottom: 25),
+                              EdgeInsets.only(top: 20, right: 10, bottom: 20),
                           child: DropdownButton(
                             dropdownColor: Colors.white,
                             items: const [
                               DropdownMenuItem(
                                   child: Text(
                                     'Есть',
-                                    style: TextStyle(color: Colors.black),
+                                    style: TextStyle(
+                                        color: Colors.black, fontSize: 15),
                                   ),
                                   value: true),
                               DropdownMenuItem(
                                   child: Text(
                                     'Нет',
-                                    style: TextStyle(color: Colors.black),
+                                    style: TextStyle(
+                                        color: Colors.black, fontSize: 15),
                                   ),
                                   value: false)
                             ],
@@ -473,29 +557,31 @@ class _MapFilterWidgetState extends State<MapFilterWidget> {
                       children: [
                         Container(
                           margin:
-                              EdgeInsets.only(top: 50, left: 10, bottom: 25),
+                              EdgeInsets.only(top: 20, left: 10, bottom: 20),
                           child: Text(
-                            'Тангаж',
-                            style: TextStyle(color: Colors.black),
+                            'Такелаж',
+                            style: TextStyle(color: Colors.black, fontSize: 15),
                           ),
                         ),
                         Container(
                           margin:
-                              EdgeInsets.only(top: 50, right: 10, bottom: 25),
+                              EdgeInsets.only(top: 20, right: 10, bottom: 20),
                           child: DropdownButton(
                             dropdownColor: Colors.white,
                             items: const [
                               DropdownMenuItem(
                                 child: Text(
                                   'Да',
-                                  style: TextStyle(color: Colors.black),
+                                  style: TextStyle(
+                                      color: Colors.black, fontSize: 15),
                                 ),
                                 value: true,
                               ),
                               DropdownMenuItem(
                                   child: Text(
                                     'Не да',
-                                    style: TextStyle(color: Colors.black),
+                                    style: TextStyle(
+                                        color: Colors.black, fontSize: 15),
                                   ),
                                   value: false)
                             ],

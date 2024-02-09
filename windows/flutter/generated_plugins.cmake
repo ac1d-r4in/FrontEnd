@@ -3,10 +3,6 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
-<<<<<<< HEAD
-=======
-  permission_handler_windows
->>>>>>> 3673f31b3c30d3ec6c696826047c0ba97a7f7b5c
   url_launcher_windows
 )
 
