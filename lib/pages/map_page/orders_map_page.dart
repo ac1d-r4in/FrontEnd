@@ -7,182 +7,251 @@ import 'package:latlong2/latlong.dart';
 import 'package:location/location.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class Data {}
+class OrderData {
+  String orderId;
+  DateTime orderDate;
+  String addresFrom;
+  String addresTo;
+  String discription;
+  int requiredNumbersOfMovers;
+  bool rigging;
+  bool toolsForDisassembly;
+  double latitude;
+  double longitude;
+  OrderData(
+      {required this.orderId,
+      required this.orderDate,
+      required this.addresFrom,
+      required this.addresTo,
+      required this.discription,
+      required this.requiredNumbersOfMovers,
+      required this.rigging,
+      required this.toolsForDisassembly,
+      required this.latitude,
+      required this.longitude});
+}
 
-// class MapWidgetController {
-//   MapController mapController = MapController();
-//   double kilometer = 0.015625;
-//   bool isRegionChanged = false;
-//   bool isDataUpdated = false;
-//   Location location = Location();
+class MapDataController {
+  bool isDataUpdated = false;
+  VoidCallback updateMap = () {};
+  void setFunction(VoidCallback func) {
+    updateMap = func;
+  }
 
-//   MapOptions mapWidgetOptions = const MapOptions(
-//       minZoom: 8,
-//       maxZoom: 18,
-//       initialCenter: LatLng(59.9386, 30.3141),
-//       initialZoom: 9.2,
-//       interactionOptions: InteractionOptions(
-//         flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
-//       ));
+  int requiredNumbersOfMovers = 0;
+  bool rigging = false;
+  bool toolsForDisassembly = false;
 
-//   LatLngBounds previuosBoundingArea = LatLngBounds(LatLng(0, 0), LatLng(0, 0));
-//   LatLngBounds currentBoundingArea = LatLngBounds(LatLng(0, 0), LatLng(0, 0));
+  Widget orderMarker = Stack(
+    children: <Widget>[
+      Positioned.fill(
+        child: Container(
+          margin: const EdgeInsets.only(
+              left: 6,
+              right: 0,
+              bottom: 0,
+              top: 6), // Modify this till it fills the color properly
+          color: Colors.cyan[200],
+        ),
+      ),
+      const Icon(
+        Icons.unarchive_outlined,
+        size: 36,
+        color: Color(0xFF0B1413),
+        fill: 1,
+      )
+    ],
+  );
 
-//   Stream<MapEvent> mapEventStream = const Stream.empty();
-//   late StreamSubscription<LocationData> positionStream;
+  List<Marker> ordersMarkers = [];
+  List<OrderData> ordersData = [];
 
-//   Marker userMarker = Marker(
-//       point: LatLng(59.9386, 30.3141),
-//       child: Icon(
-//         Icons.verified_user,
-//         size: 20,
-//       ));
+  MapDataController() {
+    update();
+  }
 
-//   MarkerLayer markerLayer = MarkerLayer(markers: []);
+  void updateTimer() {
+    Timer.periodic(const Duration(minutes: 1), (timer) {
+      update();
+      updateMap;
+    });
+  }
 
-//   MapWidgetController() {
-//     mapEventStream = mapController.mapEventStream;
+  void update() {
+    ordersMarkers = [];
+    ordersData = [
+      OrderData(
+          orderId: '1',
+          orderDate: DateTime.now(),
+          addresFrom: 'Невский проспект, 55',
+          addresTo: 'улица Черняховского, 6/10',
+          discription: '1 order description',
+          requiredNumbersOfMovers: 0,
+          rigging: true,
+          toolsForDisassembly: false,
+          latitude: 59.9356,
+          longitude: 30.3227),
+      OrderData(
+          orderId: '2',
+          orderDate: DateTime.now(),
+          addresFrom: 'Фонтанка, 26',
+          addresTo: 'Разъезжая улица, 4',
+          discription: '2 order description',
+          requiredNumbersOfMovers: 1,
+          rigging: false,
+          toolsForDisassembly: true,
+          latitude: 59.9317,
+          longitude: 30.3534),
+      OrderData(
+          orderId: '3',
+          orderDate: DateTime.now(),
+          addresFrom: 'проспект Обуховской обороны, 105',
+          addresTo: 'Невский проспект, 132',
+          discription: '3 order description',
+          requiredNumbersOfMovers: 2,
+          rigging: true,
+          toolsForDisassembly: true,
+          latitude: 59.8663,
+          longitude: 30.5030),
+      OrderData(
+          orderId: '4',
+          orderDate: DateTime.now(),
+          addresFrom: 'проспект Лиговский, 50',
+          addresTo: 'Сапёрный переулок, 14',
+          discription: '4 order description',
+          requiredNumbersOfMovers: 0,
+          rigging: false,
+          toolsForDisassembly: false,
+          latitude: 59.9303,
+          longitude: 30.3639),
+      OrderData(
+          orderId: '5',
+          orderDate: DateTime.now(),
+          addresFrom: 'улица Садовая, 52',
+          addresTo: 'Инженерная улица, 2-4Г',
+          discription: '5 order description',
+          requiredNumbersOfMovers: 1,
+          rigging: true,
+          toolsForDisassembly: true,
+          latitude: 59.9328,
+          longitude: 30.3348),
+      OrderData(
+          orderId: '6',
+          orderDate: DateTime.now(),
+          addresFrom: 'Дальневосточный проспект, 1к3',
+          addresTo: 'Зверинская улица, 36',
+          discription: '6 order description',
+          requiredNumbersOfMovers: 2,
+          rigging: false,
+          toolsForDisassembly: false,
+          latitude: 59.915909,
+          longitude: 30.421128),
+      OrderData(
+          orderId: '7',
+          orderDate: DateTime.now(),
+          addresFrom: 'Большая Монетная улица, 16к45Ю',
+          addresTo: 'Большая Монетная улица, 16к30',
+          discription: '7 order description',
+          requiredNumbersOfMovers: 0,
+          rigging: true,
+          toolsForDisassembly: false,
+          latitude: 59.963033,
+          longitude: 30.317807),
+      OrderData(
+          orderId: '8',
+          orderDate: DateTime.now(),
+          addresFrom: 'улица Чапыгина, 6',
+          addresTo: 'Выборгская улица, 10к1',
+          discription: '8 order description',
+          requiredNumbersOfMovers: 1,
+          rigging: false,
+          toolsForDisassembly: false,
+          latitude: 59.973744,
+          longitude: 30.308591),
+      OrderData(
+          orderId: '9',
+          orderDate: DateTime.now(),
+          addresFrom: 'жилой комплекс Кантемировская 11',
+          addresTo: 'улица Комсомола, 1-3АЦ',
+          discription: '9 order description',
+          requiredNumbersOfMovers: 2,
+          rigging: true,
+          toolsForDisassembly: true,
+          latitude: 59.981060,
+          longitude: 30.338940),
+      OrderData(
+          orderId: '10',
+          orderDate: DateTime.now(),
+          addresFrom: 'Торжковская улица, 15',
+          addresTo: 'улица Красного Текстильщика, 9-11',
+          discription: '10 order description',
+          requiredNumbersOfMovers: 0,
+          rigging: false,
+          toolsForDisassembly: true,
+          latitude: 59.991115,
+          longitude: 30.318752)
+    ];
 
-//     mapEventStream.listen(
-//       (mapEvent) {
-//         if (mapEvent is MapEventMoveEnd) {
-//           checkBoundingArea();
-//         }
-//       },
-//     );
+    ordersData = ordersData
+        .where((element) =>
+            element.requiredNumbersOfMovers <= requiredNumbersOfMovers &&
+            (toolsForDisassembly
+                ? true
+                : toolsForDisassembly == element.toolsForDisassembly) &&
+            (rigging ? true : rigging == element.rigging))
+        .toList();
+    for (var orderData in ordersData) {
+      ordersMarkers.add(Marker(
+          point: LatLng(orderData.latitude, orderData.longitude),
+          child: orderMarker));
+    }
+    print(ordersData.length);
+    print('Data updated ${DateTime.now()}');
+  }
 
-//     markerLayer = MarkerLayer(markers: [userMarker]);
-
-//     getLocationEnabled();
-//     getLocationPermission();
-
-//     positionStream =
-//         location.onLocationChanged.listen((LocationData currentLocation) {
-//       // Use current location
-//       print('geolocation changed');
-//       userMarker = Marker(
-//           point: LatLng(currentLocation.latitude!, currentLocation.longitude!),
-//           child: const Icon(
-//             Icons.verified_user,
-//             size: 20,
-//           ));
-//     });
-//   }
-
-//   Future<void> getLocationEnabled() async {
-//     bool serviceEnabled;
-//     serviceEnabled = await location.serviceEnabled();
-//     if (!serviceEnabled) {
-//       serviceEnabled = await location.requestService();
-//       if (!serviceEnabled) {
-//         return;
-//       }
-//     }
-//   }
-
-//   Future<void> getLocationPermission() async {
-//     PermissionStatus permissionGranted = await location.hasPermission();
-//     if (permissionGranted == PermissionStatus.denied) {
-//       permissionGranted = await location.requestPermission();
-//       if (permissionGranted != PermissionStatus.granted) {
-//         return;
-//       }
-//     }
-//   }
-
-//   void checkBoundingArea() {
-//     currentBoundingArea = mapController.camera.visibleBounds;
-//     if (currentBoundingArea.north <= previuosBoundingArea.north &&
-//         currentBoundingArea.south >= previuosBoundingArea.south &&
-//         currentBoundingArea.west >= previuosBoundingArea.west &&
-//         currentBoundingArea.east <= previuosBoundingArea.east) {
-//       print('Still in area ${DateTime.now()}');
-//     } else {
-//       setBoundingArea();
-//     }
-//     print('hello');
-//   }
-
-//   void update() {
-//     if (!isDataUpdated) {
-//       print('Data updated ${DateTime.now()}');
-//       isDataUpdated = true;
-//     }
-//   }
-
-//   void updateTimer() {
-//     // Timer.periodic(Duration(minutes: 1), (timer) {
-//     //   update();
-//     //   isDataUpdated = false;
-//     // });
-//   }
-
-//   void setBoundingArea() async {
-//     print('setting bound');
-
-//     previuosBoundingArea = LatLngBounds(
-//         LatLng(currentBoundingArea.north + kilometer,
-//             currentBoundingArea.west - kilometer),
-//         LatLng(currentBoundingArea.south - kilometer,
-//             currentBoundingArea.east + kilometer));
-//   }
-
-//   void printer() {
-//     // Timer(const Duration(seconds: 5), () async {
-//     //   print('Hello from 5 seconds past');
-//     //   BoundingBox bounds = await mapController.bounds;
-//     //   if (bounds.north <= previuosBoundingArea.north &&
-//     //       bounds.south >= previuosBoundingArea.south &&
-//     //       bounds.west >= previuosBoundingArea.west &&
-//     //       bounds.east <= previuosBoundingArea.east) {
-//     //   } else {
-//     //     update();
-//     //     setBoundingArea();
-//     //   }
-//     //   isRegionChanged = false;
-//     // });
-//   }
-
-//   void mapPositionChanged() {
-//     // if (mapController.listenerRegionIsChanging.value != null) {
-//     //   if (!isRegionChanged) {
-//     //     isRegionChanged = true;
-//     //     printer();
-//     //   }
-//     // }
-//   }
-// }
+  void orderDataByMarker(Marker toFind) {
+    int orderIndex = -1;
+    orderIndex = ordersMarkers.indexOf(toFind);
+    if (orderIndex == -1) {
+      print('Order doesn\'t found');
+      return;
+    }
+    print(
+        'Orders data: ID of order is ${ordersData.elementAt(orderIndex).orderId}');
+  }
+}
 
 class OrdersMapPage extends StatelessWidget {
   const OrdersMapPage({super.key});
 
-  //static final MapWidgetController mapWidgetController = MapWidgetController();
-
   @override
   Widget build(BuildContext context) {
+    final MapDataController dataController = MapDataController();
     return Scaffold(
         appBar: AppBar(
           toolbarHeight: appBarHeight,
-          title: Text('Карта заказов'),
+          title: const Text('Карта заказов'),
         ),
         body: Stack(
           children: [
             Align(
                 alignment: Alignment.bottomCenter,
                 child: Container(
-                  margin: EdgeInsets.all(10),
+                  margin: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
                     border: Border.all(
                       color: Colors.white,
                     ),
                   ),
                   child: MapWidget(
-                      //mapWidgetController: mapWidgetController,
-                      ),
+                    dataController: dataController,
+                  ),
                 )),
             Align(
               alignment: Alignment.topRight,
-              child: MapFilterWidget(),
+              child: MapFilterWidget(
+                dataController: dataController,
+              ),
             )
           ],
         ));
@@ -190,8 +259,8 @@ class OrdersMapPage extends StatelessWidget {
 }
 
 class MapWidget extends StatefulWidget {
-  //final MapWidgetController mapWidgetController;
-  const MapWidget({super.key});
+  final MapDataController dataController;
+  const MapWidget({super.key, required this.dataController});
 
   @override
   State<MapWidget> createState() => _MapWidgetState();
@@ -226,7 +295,7 @@ class _MapWidgetState extends State<MapWidget> {
   //Геолоктор
   Location location = Location();
 
-  late List<Marker> orders;
+  late List<Marker> orders = [];
 
   Widget orderMarker = Stack(
     children: <Widget>[
@@ -249,9 +318,14 @@ class _MapWidgetState extends State<MapWidget> {
     ],
   );
 
+  // DataController dataController = DataController();
   //Инициализация виджета карты
   @override
   void initState() {
+    widget.dataController.setFunction(() {
+      setState(() {});
+    });
+
     //Запрашиваем разрешение если надо
     getLocationPermission();
 
@@ -297,16 +371,6 @@ class _MapWidgetState extends State<MapWidget> {
       });
     });
 
-    orders = [
-      Marker(point: LatLng(59.933719, 30.276317), child: orderMarker),
-      Marker(point: LatLng(59.939955, 30.299503), child: orderMarker),
-      Marker(point: LatLng(59.924623, 30.341334), child: orderMarker),
-      Marker(point: LatLng(59.955273, 30.386893), child: orderMarker),
-      Marker(point: LatLng(59.981666, 30.315554), child: orderMarker),
-      Marker(point: LatLng(60.006383, 30.273972), child: orderMarker),
-      Marker(point: LatLng(59.979681, 30.208539), child: orderMarker),
-    ];
-
     super.initState();
   }
 
@@ -322,12 +386,12 @@ class _MapWidgetState extends State<MapWidget> {
         ),
         MarkerClusterLayerWidget(
           options: MarkerClusterLayerOptions(
-            onMarkerTap: (p0) {
-              print('marker taped');
+            onMarkerTap: (marker) {
+              widget.dataController.orderDataByMarker(marker);
             },
             maxClusterRadius: 60,
-            size: const Size(40, 40),
-            markers: orders,
+            size: const Size(48, 48),
+            markers: widget.dataController.ordersMarkers,
             builder: (context, markers) {
               return Stack(
                 children: <Widget>[
@@ -343,10 +407,8 @@ class _MapWidgetState extends State<MapWidget> {
                   Positioned.fill(
                     child: Container(
                       alignment: Alignment.topRight,
-                      // padding: const EdgeInsets.only(
-                      //     left: 26, right: 0, bottom: 0, top: 0),
                       margin: const EdgeInsets.only(
-                          left: 6, right: 10, bottom: 10, top: 6),
+                          left: 6, right: 18, bottom: 18, top: 6),
                       color: Colors.cyan[200],
                       // Color
                     ),
@@ -418,7 +480,8 @@ class _MapWidgetState extends State<MapWidget> {
 }
 
 class MapFilterWidget extends StatefulWidget {
-  const MapFilterWidget({super.key});
+  final MapDataController dataController;
+  const MapFilterWidget({super.key, required this.dataController});
 
   @override
   State<MapFilterWidget> createState() => _MapFilterWidgetState();
@@ -427,6 +490,11 @@ class MapFilterWidget extends StatefulWidget {
 class _MapFilterWidgetState extends State<MapFilterWidget> {
   bool isExpanded = false;
   bool isVisible = false;
+
+  int howManyMovers = 0;
+  bool toolsForDisassembly = false;
+  bool rigging = false;
+
   @override
   Widget build(BuildContext context) {
     return AnimatedContainer(
@@ -463,6 +531,10 @@ class _MapFilterWidgetState extends State<MapFilterWidget> {
                     onPressed: () {
                       setState(() {
                         isExpanded = !isExpanded;
+                        if (!isExpanded) {
+                          widget.dataController.update();
+                          widget.dataController.updateMap();
+                        }
                       });
                     },
                   ))),
@@ -475,42 +547,52 @@ class _MapFilterWidgetState extends State<MapFilterWidget> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Container(
-                          margin:
-                              EdgeInsets.only(top: 50, left: 10, bottom: 20),
-                          child: Text(
+                          margin: const EdgeInsets.only(
+                              top: 50, left: 10, bottom: 20),
+                          child: const Text(
                             'Количество грузчиков',
-                            style: TextStyle(color: Colors.black, fontSize: 15),
+                            style: TextStyle(
+                                color: Colors.black,
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold),
                           ),
                         ),
                         Container(
-                          margin:
-                              EdgeInsets.only(top: 50, right: 10, bottom: 20),
+                          margin: const EdgeInsets.only(
+                              top: 50, right: 10, bottom: 20),
                           child: DropdownButton(
+                            value: howManyMovers,
                             dropdownColor: Colors.white,
                             items: const [
                               DropdownMenuItem(
+                                  value: 0,
                                   child: Text(
                                     'Без грузчиков',
                                     style: TextStyle(
                                         color: Colors.black, fontSize: 15),
-                                  ),
-                                  value: 0),
+                                  )),
                               DropdownMenuItem(
+                                  value: 1,
                                   child: Text(
                                     '1 грузчик',
                                     style: TextStyle(
                                         color: Colors.black, fontSize: 15),
-                                  ),
-                                  value: 1),
+                                  )),
                               DropdownMenuItem(
+                                  value: 2,
                                   child: Text(
                                     '2 грузчика',
                                     style: TextStyle(
                                         color: Colors.black, fontSize: 15),
-                                  ),
-                                  value: 2)
+                                  ))
                             ],
-                            onChanged: (_) {},
+                            onChanged: (value) {
+                              setState(() {
+                                howManyMovers = value!;
+                                widget.dataController.requiredNumbersOfMovers =
+                                    howManyMovers;
+                              });
+                            },
                           ),
                         ),
                       ],
@@ -519,35 +601,45 @@ class _MapFilterWidgetState extends State<MapFilterWidget> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Container(
-                          margin:
-                              EdgeInsets.only(top: 20, left: 10, bottom: 20),
-                          child: Text(
+                          margin: const EdgeInsets.only(
+                              top: 20, left: 10, bottom: 20),
+                          child: const Text(
                             'Разборка',
-                            style: TextStyle(color: Colors.black, fontSize: 15),
+                            style: TextStyle(
+                                color: Colors.black,
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold),
                           ),
                         ),
                         Container(
-                          margin:
-                              EdgeInsets.only(top: 20, right: 10, bottom: 20),
+                          margin: const EdgeInsets.only(
+                              top: 20, right: 10, bottom: 20),
                           child: DropdownButton(
+                            value: toolsForDisassembly,
                             dropdownColor: Colors.white,
                             items: const [
                               DropdownMenuItem(
+                                  value: true,
                                   child: Text(
                                     'Есть',
                                     style: TextStyle(
                                         color: Colors.black, fontSize: 15),
-                                  ),
-                                  value: true),
+                                  )),
                               DropdownMenuItem(
+                                  value: false,
                                   child: Text(
                                     'Нет',
                                     style: TextStyle(
                                         color: Colors.black, fontSize: 15),
-                                  ),
-                                  value: false)
+                                  ))
                             ],
-                            onChanged: (_) {},
+                            onChanged: (value) {
+                              setState(() {
+                                toolsForDisassembly = value!;
+                                widget.dataController.toolsForDisassembly =
+                                    toolsForDisassembly;
+                              });
+                            },
                           ),
                         ),
                       ],
@@ -556,36 +648,45 @@ class _MapFilterWidgetState extends State<MapFilterWidget> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Container(
-                          margin:
-                              EdgeInsets.only(top: 20, left: 10, bottom: 20),
-                          child: Text(
+                          margin: const EdgeInsets.only(
+                              top: 20, left: 10, bottom: 20),
+                          child: const Text(
                             'Такелаж',
-                            style: TextStyle(color: Colors.black, fontSize: 15),
+                            style: TextStyle(
+                                color: Colors.black,
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold),
                           ),
                         ),
                         Container(
-                          margin:
-                              EdgeInsets.only(top: 20, right: 10, bottom: 20),
+                          margin: const EdgeInsets.only(
+                              top: 20, right: 10, bottom: 20),
                           child: DropdownButton(
+                            value: rigging,
                             dropdownColor: Colors.white,
                             items: const [
                               DropdownMenuItem(
+                                value: true,
                                 child: Text(
                                   'Да',
                                   style: TextStyle(
                                       color: Colors.black, fontSize: 15),
                                 ),
-                                value: true,
                               ),
                               DropdownMenuItem(
+                                  value: false,
                                   child: Text(
-                                    'Не да',
+                                    'Нет',
                                     style: TextStyle(
                                         color: Colors.black, fontSize: 15),
-                                  ),
-                                  value: false)
+                                  ))
                             ],
-                            onChanged: (_) {},
+                            onChanged: (value) {
+                              setState(() {
+                                rigging = value!;
+                                widget.dataController.rigging = rigging;
+                              });
+                            },
                           ),
                         ),
                       ],
