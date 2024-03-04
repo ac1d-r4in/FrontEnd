@@ -1,6 +1,6 @@
 import 'package:cargo_hub/pages/widgets/refresh_widget.dart';
 import 'package:cargo_hub/src/theme/constants.dart';
-import 'package:cargo_hub/templates.dart';
+import 'package:cargo_hub/src/templates.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
