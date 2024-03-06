@@ -12,7 +12,8 @@ class UserProfilePage extends StatelessWidget {
         title: Text('Профиль'),
       ),
       body: Container(
-        color: PrimaryColor,
+        color: Colors.red,
+        height: screenHeight - appBarHeight - navigationBarHeight,
       ),
     );
   }
