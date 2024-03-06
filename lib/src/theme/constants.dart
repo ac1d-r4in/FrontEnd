@@ -9,13 +9,13 @@ const BodyTextSize = 16.0;
 //const String FontNameDefault = 'PoiterOne';
 //const String FontNameTitle = 'Montserrat';
 
-Color PrimaryColor = Color(0xFF6BB1AD);
-Color SecondaryColor = Color(0xFF252120);
-Color BackgroundColor = Color(0xFF0B1413);
-Color OnBackGroundColor = Color(0xFF293745);
+Color PrimaryColor = const Color(0xFF6BB1AD);
+Color SecondaryColor = const Color(0xFF252120);
+Color BackgroundColor = const Color(0xFF0B1413);
+Color OnBackGroundColor = const Color(0xFF293745);
 
-Color AccentColor = Color(0xFFFFFEFE);
-Color SupportColor = Color(0xFFFFFEFE);
+Color AccentColor = const Color(0xFFFFFEFE);
+Color SupportColor = const Color(0xFFFFFEFE);
 
 const String mapLabel = 'Карта';
 const String ordersLabel = 'Заказы';
