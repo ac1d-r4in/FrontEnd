@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:ui';
 
-import 'package:cargo_hub/pages/widgets/order_marker_widget.dart';
+import 'package:cargo_hub/widgets/order_marker_widget.dart';
 import 'package:cargo_hub/src/templates.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
