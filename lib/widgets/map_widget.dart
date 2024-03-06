@@ -31,6 +31,7 @@ class _MapWidgetState extends State<MapWidget> {
       ));
 
   //Контроллер самой карты из либы карты
+
   MapController mapController = MapController();
 
   //Маркер пользователя
