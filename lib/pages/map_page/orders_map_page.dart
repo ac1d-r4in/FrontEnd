@@ -1,5 +1,5 @@
-import 'package:cargo_hub/pages/widgets/map_filter_widget.dart';
-import 'package:cargo_hub/pages/widgets/map_widget.dart';
+import 'package:cargo_hub/widgets/map_filter_widget.dart';
+import 'package:cargo_hub/widgets/map_widget.dart';
 import 'package:cargo_hub/src/controllers/map_data_controller.dart';
 import 'package:cargo_hub/src/theme/constants.dart';
 import 'package:flutter/material.dart';
