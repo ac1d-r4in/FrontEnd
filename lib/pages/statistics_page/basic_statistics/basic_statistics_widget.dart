@@ -1,5 +1,6 @@
 import 'package:cargo_hub/pages/statistics_page/main_statistics_page.dart';
 import 'package:cargo_hub/src/theme/constants.dart';
+import 'package:cargo_hub/templates.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -33,6 +34,7 @@ class _BasicStatisticState extends State<BasicStatistic> {
             child: Text(
               'Дата: ${DateFormat('dd.MM.yyyy').format(DateTime.now())}',
               textAlign: TextAlign.left,
+              style: MyTemplates.defaultTextStyle,
             ),
           ),
           Align(
@@ -40,6 +42,7 @@ class _BasicStatisticState extends State<BasicStatistic> {
             child: Text(
               'Выручка за этот месяц: $sum ₽',
               textAlign: TextAlign.left,
+              style: MyTemplates.defaultTextStyle,
             ),
           ),
           Expanded(
