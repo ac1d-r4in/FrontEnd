@@ -1,6 +1,6 @@
 import 'package:cargo_hub/widgets/refresh_widget.dart';
 import 'package:cargo_hub/widgets/small_order_box.dart';
-import 'package:cargo_hub/templates.dart';
+import 'package:cargo_hub/src/templates.dart';
 
 import 'package:flutter/material.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
@@ -14,8 +14,7 @@ class ExpandedStatisticsWidget extends StatefulWidget {
 }
 
 class _ExpandedStatisticsWidgetState extends State<ExpandedStatisticsWidget> {
-  ItemScrollController listViewScrollController =
-      ItemScrollController();
+  ItemScrollController listViewScrollController = ItemScrollController();
   final keyRefresh = GlobalKey<RefreshIndicatorState>();
 
   @override

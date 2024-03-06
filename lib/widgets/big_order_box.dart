@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:cargo_hub/src/theme/constants.dart';
-import 'package:cargo_hub/templates.dart';
+import 'package:cargo_hub/src/templates.dart';
 import 'package:image_picker/image_picker.dart';
 import 'full_screen_image.dart';
 import 'package:url_launcher/url_launcher.dart';

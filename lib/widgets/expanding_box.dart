@@ -1,5 +1,5 @@
 import 'package:cargo_hub/src/theme/constants.dart';
-import 'package:cargo_hub/templates.dart';
+import 'package:cargo_hub/src/templates.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'scroll_controller.dart';

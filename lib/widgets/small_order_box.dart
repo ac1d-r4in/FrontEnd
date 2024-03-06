@@ -1,5 +1,5 @@
 import 'package:cargo_hub/src/theme/constants.dart';
-import 'package:cargo_hub/templates.dart';
+import 'package:cargo_hub/src/templates.dart';
 import 'big_order_box.dart';
 
 import 'package:flutter/material.dart';
@@ -22,7 +22,7 @@ class SmallOrderBox extends StatelessWidget {
     return Container(
       height: 250, //!!!
       alignment: Alignment.center,
-      margin: const EdgeInsets.all(5),
+      margin: const EdgeInsets.all(10),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: const Color.fromARGB(100, 53, 51, 76),
