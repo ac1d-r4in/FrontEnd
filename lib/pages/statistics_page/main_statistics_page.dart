@@ -37,23 +37,24 @@ class StatisticsPageController {
 
 class StatisticsWidget extends StatefulWidget {
   final StatisticsPageController statisticsPageController;
-  const StatisticsWidget({super.key, required this.statisticsPageController});
+  StatisticsWidget({super.key, required this.statisticsPageController});
+
+  late final List<Widget> statisticWidget;
 
   @override
   State<StatisticsWidget> createState() => _StatisticsWidget();
 }
 
 class _StatisticsWidget extends State<StatisticsWidget> {
-  List<Widget> statisticWidget = [];
   @override
   void initState() {
     super.initState();
     widget.statisticsPageController.changeWidget = changeMod;
-    statisticWidget = [
+    widget.statisticWidget = [
       BasicStatistic(
         pagecontroller: widget.statisticsPageController,
       ),
-      const ExpandedStatisticsWidget()
+      ExpandedStatisticsWidget()
     ];
   }
 
@@ -65,6 +66,6 @@ class _StatisticsWidget extends State<StatisticsWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return statisticWidget[index];
+    return widget.statisticWidget[index];
   }
 }

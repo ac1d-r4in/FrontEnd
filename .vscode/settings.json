@@ -1,6 +1,3 @@
 {
-    "java.compile.nullAnalysis.mode": "automatic",
-    "java.configuration.updateBuildConfiguration": "interactive",
-    "docker.commands.attach": "${containerCommand} exec -it ${containerId} ${shellCommand}",
-    "dart.flutterAdbConnectOnChromeOs": false
+    "java.compile.nullAnalysis.mode": "automatic"
 }
