@@ -68,7 +68,7 @@ class SmallOrderBox extends StatelessWidget{
               Navigator.push(context, MaterialPageRoute(
                 builder: (BuildContext context) {
                   return Scaffold(
-                    appBar: AppBar(title: const Text('My Page')),
+                    appBar: AppBar(title: const Text('Заказ')),
                     body: Center(
                       child: BigOrderBox(info: info, isCurrentOrder: isCurrentOrder),
                     ),
