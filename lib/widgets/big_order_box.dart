@@ -122,7 +122,9 @@ class _ExpandingBoxState extends State<BigOrderBox> {
             ],
           )
         : ElevatedButton(
-            onPressed: () {},
+            onPressed: () {
+              Navigator.pop(context);
+            },
             child: Text(
               "Назад",
               style: MyTemplates.defaultTextStyle.copyWith(color: Colors.black),
