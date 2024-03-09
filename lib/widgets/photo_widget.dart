@@ -1,4 +1,3 @@
-
 //ЭТО НЕ МОЙ КОД, код из доки флаттера, https://docs.flutter.dev/cookbook/plugins/picture-using-camera
 
 import 'dart:async';
@@ -22,7 +21,7 @@ class TakePictureScreen extends StatefulWidget {
 class TakePictureScreenState extends State<TakePictureScreen> {
   late CameraController _controller;
   late Future<void> _initializeControllerFuture;
-  
+
   @override
   void initState() {
     super.initState();
@@ -32,7 +31,7 @@ class TakePictureScreenState extends State<TakePictureScreen> {
       // Get a specific camera from the list of available cameras.
       widget.camera,
       // Define the resolution to use.
-      ResolutionPreset.medium,
+      ResolutionPreset.veryHigh,
     );
 
     // Next, initialize the controller. This returns a Future.
@@ -90,7 +89,7 @@ class TakePictureScreenState extends State<TakePictureScreen> {
                 ),
               ),
             );
-            if(img != null){
+            if (img != null) {
               Navigator.pop(context, img);
             }
           } catch (e) {
@@ -119,7 +118,7 @@ class DisplayPictureScreen extends StatelessWidget {
       // constructor with the given path to display the image.
       body: img,
       floatingActionButton: FloatingActionButton(
-        onPressed: (){
+        onPressed: () {
           Navigator.pop(context, img);
         },
         child: const Icon(Icons.check),

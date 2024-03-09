@@ -1,11 +1,12 @@
-import 'package:cargo_hub/templates.dart';
+import 'package:cargo_hub/src/theme/constants.dart';
+import 'package:cargo_hub/src/templates.dart';
 import 'big_order_box.dart';
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:gap/gap.dart';
 
-class SmallOrderBox extends StatelessWidget{
+class SmallOrderBox extends StatelessWidget {
   final OrderInfo info;
   final bool isCurrentOrder;
   const SmallOrderBox({
@@ -15,15 +16,13 @@ class SmallOrderBox extends StatelessWidget{
   });
 
   @override
-  Widget build(BuildContext context){
+  Widget build(BuildContext context) {
     DateTime date = info.date;
-    String title = info.title,
-        addrFrom = info.addrFrom,
-        addrTo = info.addrTo;
+    String title = info.title, addrFrom = info.addrFrom, addrTo = info.addrTo;
     return Container(
       height: 250, //!!!
       alignment: Alignment.center,
-      margin: const EdgeInsets.all(5),
+      margin: const EdgeInsets.all(10),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: const Color.fromARGB(100, 53, 51, 76),
@@ -33,43 +32,54 @@ class SmallOrderBox extends StatelessWidget{
         borderRadius: const BorderRadius.all(Radius.circular(10)),
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-        RichText(
-          text: TextSpan(
-            text:
-              "${DateFormat('Дата: dd.MM.yyyy   Время: hh:mm').format(date)}\n\n",
-              style: MyTemplates.defaultTextStyle,
-              children: <TextSpan>[
-                TextSpan(
-                  text: "$title\n\n",
-                  style: MyTemplates.defaultTextStyle
-                      .copyWith(fontWeight: FontWeight.bold)),
-                TextSpan(text: "$addrFrom → $addrTo"),
-              ]
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            RichText(
+              text: TextSpan(
+                  text:
+                      "${DateFormat('Дата: dd.MM.yyyy   Время: hh:mm').format(date)}\n\n",
+                  style: MyTemplates.defaultTextStyle,
+                  children: <TextSpan>[
+                    TextSpan(
+                        text: "$title\n\n",
+                        style: MyTemplates.defaultTextStyle
+                            .copyWith(fontWeight: FontWeight.bold)),
+                    TextSpan(text: "$addrFrom → $addrTo"),
+                  ]),
             ),
-        ),
-        const Gap(10),
-        Center(
-          child: ElevatedButton(
-            onPressed: () {
-              Navigator.push(context, MaterialPageRoute(
-                builder: (BuildContext context) {
-                  return Scaffold(
-                    appBar: AppBar(title: const Text('Заказ')),
-                    body: Center(
-                      child: BigOrderBox(info: info, isCurrentOrder: isCurrentOrder),
-                    ),
-                  );
+            const Gap(10),
+            Center(
+              child: ElevatedButton(
+                onPressed: () {
+                  // Navigator.push(context, MaterialPageRoute(builder: (BuildContext context) {
+                  //   return Scaffold(
+                  //     appBar: AppBar(
+                  //       toolbarHeight: appBarHeight,
+                  //       title: const Text('---'),
+                  //     ),
+                  //     body: BigOrderBox(info: info, back: (){
+                  //       Navigator.pop(context);
+                  //     }),
+                  //   );
+                  // }));
+                  Navigator.push(context, MaterialPageRoute(
+                    builder: (BuildContext context) {
+                      return Scaffold(
+                        appBar: AppBar(title: const Text('My Page')),
+                        body: Center(
+                          child: BigOrderBox(
+                              info: info, isCurrentOrder: isCurrentOrder),
+                        ),
+                      );
+                    },
+                  ));
                 },
-              ));
-            },
-            child: Text("Показать полностью",
-                style: MyTemplates.defaultTextStyle
-                    .copyWith(color: Colors.black)),
-          ),
-        ),
+                child: Text("Показать полностью",
+                    style: MyTemplates.defaultTextStyle
+                        .copyWith(color: Colors.black)),
+              ),
+            ),
           ]),
     );
   }

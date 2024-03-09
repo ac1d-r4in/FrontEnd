@@ -36,7 +36,7 @@ class _HomeState extends State<HomePage> {
           topRight: Radius.circular(10.0),
         ),
         child: SizedBox(
-          height: navigationBarHeight,
+          //height: navigationBarHeight,
           child: BottomNavigationBar(
             showSelectedLabels: false,
             selectedItemColor: AccentColor,
