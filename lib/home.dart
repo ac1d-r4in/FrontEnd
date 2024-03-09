@@ -35,40 +35,37 @@ class _HomeState extends State<HomePage> {
           topLeft: Radius.circular(10.0),
           topRight: Radius.circular(10.0),
         ),
-        child: SizedBox(
-          //height: navigationBarHeight,
-          child: BottomNavigationBar(
-            showSelectedLabels: false,
-            selectedItemColor: AccentColor,
-            selectedIconTheme: const IconThemeData(size: 28),
-            items: const [
-              BottomNavigationBarItem(
-                icon: Icon(Icons.person_outlined),
-                label: '',
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.map_outlined),
-                label: '',
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.description_outlined),
-                label: '',
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.bar_chart_outlined),
-                label: '',
-              ),
-            ],
-            currentIndex: selectedIndex,
-            onTap: (index) {
-              setState(() {
-                if (selectedIndex == index && index == 3) {
-                  (pages[index] as UserStatisticsPage).back();
-                }
-                selectedIndex = index;
-              });
-            },
-          ),
+        child: BottomNavigationBar(
+          showSelectedLabels: false,
+          selectedItemColor: AccentColor,
+          selectedIconTheme: const IconThemeData(size: 28),
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.person_outlined),
+              label: '',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.map_outlined),
+              label: '',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.description_outlined),
+              label: '',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.bar_chart_outlined),
+              label: '',
+            ),
+          ],
+          currentIndex: selectedIndex,
+          onTap: (index) {
+            setState(() {
+              if (selectedIndex == index && index == 3) {
+                (pages[index] as UserStatisticsPage).back();
+              }
+              selectedIndex = index;
+            });
+          },
         ),
       ),
     );
