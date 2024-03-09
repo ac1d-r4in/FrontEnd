@@ -47,30 +47,24 @@ class _UserProfileState extends State<UserProfilePage> {
             ));
   }
 
-  bool isValidPhoneNumber(String? value) =>
-      RegExp(r'^((\+7|8) \(\d{3}\) \d{3}-\d{2}-\d{2})$').hasMatch(value ?? '');
-
-  void setNewPhone() {
-    if (_controllers['msg_code']!.text == MyTemplates.smsCode) {
-      setState(() => info.number = _controllers['msg_code']!.text);
-      Navigator.pop(context);
-    }
-  }
+  bool isValidPhoneNumber(String value) =>
+      RegExp(r'^((\+7|8) \(\d{3}\) \d{3}-\d{2}-\d{2})$').hasMatch(value);
 
   void defaultEditing() => setState(() {
-    _controllers['edit_phone']!.text = "";
-    _controllers['edit_email']!.text = "";
-    _controllers['msg_code']!.text = "";
-    _controllers['letter_code']!.text = "";
+        _controllers['edit_phone']!.text = "";
+        _controllers['edit_email']!.text = "";
+        _controllers['msg_code']!.text = "";
+        _controllers['letter_code']!.text = "";
 
-    _enterCode = false;
-    _enterEmailCode = false;
-  });
+        _enterCode = false;
+        _enterEmailCode = false;
+      });
 
   @override
   Widget build(BuildContext context) {
     _controllers['name']!.text = info.name;
-    _controllers['birth_date']!.text = DateFormat('dd.MM.yyyy').format(info.birthDate);
+    _controllers['birth_date']!.text =
+        DateFormat('dd.MM.yyyy').format(info.birthDate);
     _controllers['phone_number']!.text = info.number;
     _controllers['email']!.text = info.email;
     _controllers['card_number']!.text = info.cards
@@ -183,7 +177,8 @@ class _UserProfileState extends State<UserProfilePage> {
                                       children: [
                                         Expanded(
                                           child: TextField(
-                                            controller: _controllers['edit_phone']!,
+                                            controller:
+                                                _controllers['edit_phone']!,
                                             inputFormatters: [ruFormatter],
                                             style: MyTemplates.defaultTextStyle,
                                             keyboardType: TextInputType.phone,
@@ -214,7 +209,8 @@ class _UserProfileState extends State<UserProfilePage> {
                                         ),
                                         IconButton(
                                             onPressed: () => isValidPhoneNumber(
-                                                    _controllers['edit_phone']!.text)
+                                                    _controllers['edit_phone']!
+                                                        .text)
                                                 ? setState(
                                                     () => _enterCode = true)
                                                 : onIncorrectInput(
@@ -278,8 +274,8 @@ class _UserProfileState extends State<UserProfilePage> {
                                             Text("Телефон успешно изменен!"),
                                         duration: Duration(seconds: 3),
                                       ));
-                                    } else {
-                                      onIncorrectInput(
+                                    } else if(_enterCode) {
+                                        onIncorrectInput(
                                           "Неверный код из смс!", context);
                                     }
                                   },
@@ -333,7 +329,8 @@ class _UserProfileState extends State<UserProfilePage> {
                                       children: [
                                         Expanded(
                                           child: TextField(
-                                            controller: _controllers['edit_email']!,
+                                            controller:
+                                                _controllers['edit_email']!,
                                             style: MyTemplates.defaultTextStyle,
                                             keyboardType:
                                                 TextInputType.emailAddress,
@@ -365,7 +362,8 @@ class _UserProfileState extends State<UserProfilePage> {
                                         IconButton(
                                             onPressed: () =>
                                                 EmailValidator.validate(
-                                                        _controllers['edit_email']!
+                                                        _controllers[
+                                                                'edit_email']!
                                                             .text)
                                                     ? setState(() =>
                                                         _enterEmailCode = true)
@@ -417,7 +415,8 @@ class _UserProfileState extends State<UserProfilePage> {
                                     if (_controllers['letter_code']!.text ==
                                         MyTemplates.letterCode) {
                                       setState(() => info.email =
-                                          _controllers['edit_email']!.text
+                                          _controllers['edit_email']!
+                                              .text
                                               .toLowerCase());
                                       Navigator.pop(context);
                                       ScaffoldMessenger.of(context)
@@ -425,7 +424,7 @@ class _UserProfileState extends State<UserProfilePage> {
                                         content: Text("Адрес успешно изменен!"),
                                         duration: Duration(seconds: 3),
                                       ));
-                                    } else {
+                                    } else if(_enterEmailCode){
                                       onIncorrectInput(
                                           "Неверный код из письма!", context);
                                     }
@@ -493,10 +492,9 @@ class _UserProfileState extends State<UserProfilePage> {
                                   onPressed: () => Navigator.pop(context),
                                 ),
                                 TextButton(
-                                  child: Text("Добавить",
-                                    style: TextStyle(color: PrimaryColor)),
-                                  onPressed: () {}
-                                ),
+                                    child: Text("Добавить",
+                                        style: TextStyle(color: PrimaryColor)),
+                                    onPressed: () {}),
                               ],
                             ),
                           ).then((value) {
