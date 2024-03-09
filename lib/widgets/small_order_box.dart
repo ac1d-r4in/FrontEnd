@@ -52,28 +52,38 @@ class SmallOrderBox extends StatelessWidget {
             Center(
               child: ElevatedButton(
                 onPressed: () {
-                  // Navigator.push(context, MaterialPageRoute(builder: (BuildContext context) {
-                  //   return Scaffold(
-                  //     appBar: AppBar(
-                  //       toolbarHeight: appBarHeight,
-                  //       title: const Text('---'),
-                  //     ),
-                  //     body: BigOrderBox(info: info, back: (){
-                  //       Navigator.pop(context);
-                  //     }),
-                  //   );
-                  // }));
-                  Navigator.push(context, MaterialPageRoute(
-                    builder: (BuildContext context) {
-                      return Scaffold(
-                        appBar: AppBar(title: const Text('My Page')),
-                        body: Center(
-                          child: BigOrderBox(
-                              info: info, isCurrentOrder: isCurrentOrder),
-                        ),
-                      );
-                    },
-                  ));
+                  Navigator.push(
+                      context,
+                      PageRouteBuilder(
+                          pageBuilder: (_, __, ___) => Scaffold(
+                                appBar: AppBar(
+                                  title: const Text('Заказ 1488'),
+                                  toolbarHeight: appBarHeight,
+                                ),
+                                body: Center(
+                                  child: BigOrderBox(
+                                      info: info,
+                                      isCurrentOrder: isCurrentOrder),
+                                ),
+                              ),
+                          transitionDuration: const Duration(milliseconds: 500),
+                          transitionsBuilder:
+                              (context, animation, secondaryAnimation, child) {
+                            const begin = Offset(0.0, 1.0);
+                            const end = Offset.zero;
+                            const curve = Curves.easeInOutCubic;
+
+                            final tween = Tween(begin: begin, end: end);
+                            final curvedAnimation = CurvedAnimation(
+                              parent: animation,
+                              curve: curve,
+                            );
+
+                            return SlideTransition(
+                              position: tween.animate(curvedAnimation),
+                              child: child,
+                            );
+                          }));
                 },
                 child: Text("Показать полностью",
                     style: MyTemplates.defaultTextStyle

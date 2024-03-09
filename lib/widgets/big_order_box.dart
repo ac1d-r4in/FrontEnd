@@ -54,18 +54,12 @@ class _ExpandingBoxState extends State<BigOrderBox> {
                       color: PrimaryColor),
                   IconButton(
                       onPressed: () async {
-                        WidgetsFlutterBinding.ensureInitialized(); //?
-                        final cameras = await availableCameras();
-
-                        Image? newImg = await Navigator.of(context).push(
-                            MaterialPageRoute(builder: (BuildContext context) {
-                          //ему не нрав асинк, но как иначе?
-                          return TakePictureScreen(camera: cameras.first);
-                        }));
-
-                        if (newImg != null) {
+                        XFile? photo = await ImagePicker()
+                            .pickImage(source: ImageSource.camera);
+                        if (photo != null) {
                           setState(() {
-                            widget.info.images.add(newImg);
+                            widget.info.images
+                                .add(Image.file(File(photo.path)));
                           });
                         }
                       },
@@ -128,7 +122,9 @@ class _ExpandingBoxState extends State<BigOrderBox> {
             ],
           )
         : ElevatedButton(
-            onPressed: () {},
+            onPressed: () {
+              Navigator.pop(context);
+            },
             child: Text(
               "Назад",
               style: MyTemplates.defaultTextStyle.copyWith(color: Colors.black),

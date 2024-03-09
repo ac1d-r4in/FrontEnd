@@ -67,9 +67,32 @@ class MyTemplates {
       ],
     ),
   ];
+
+  static UserInfo user1 = UserInfo(
+      birthDate: DateTime.utc(1988, 4, 1),
+      name: "Валерий Жмышенко",
+      number: "+7 (981) 228-14-88",
+      email: "jmih@aboba.ru",
+      cards: <CardInfo>[
+        CardInfo(
+          number: "2202202403031488",
+          cvc: 228,
+          expireDate: DateTime.now(),
+          holder: "SASHA SHLYAPIK",
+        ),
+        CardInfo(
+          number: "2202202403031337",
+          cvc: 228,
+          expireDate: DateTime.now(),
+          holder: "VALERY ZHMYSHENKO",
+        ),
+      ]);
+
+  static const String smsCode = "1488";
+  static const String letterCode = "P1ZD4";
 }
 
-//класс содержащий данные пользователя (для отладки)
+//класс содержащий данные заказа (для отладки)
 class OrderInfo {
   DateTime date;
   String title, addrFrom, addrTo, description, clientName, clientNumber;
@@ -85,6 +108,56 @@ class OrderInfo {
     required this.clientNumber,
     required this.images,
   });
+}
+
+//класс содержащий данные пользователя (для отладки)
+class UserInfo {
+  int selectedCard = 0;
+  DateTime birthDate;
+  String name, number, email;
+  List<CardInfo> cards;
+
+  UserInfo({
+    required this.birthDate,
+    required this.name,
+    required this.number,
+    required this.email,
+    required this.cards,
+  });
+
+  void changeSelectedCard(int id) {
+    if (cards.any((element) => element.getID() == id)) {
+      selectedCard = id;
+    }
+  }
+}
+
+//класс содержащий данные карты (для отладки)
+class CardInfo {
+  late int _id;
+
+  int cvc;
+  DateTime expireDate;
+  String number, holder;
+
+  CardInfo({
+    required this.number,
+    required this.cvc,
+    required this.expireDate,
+    required this.holder,
+  }) {
+    _last += 1;
+    _id = _last;
+  }
+
+  static int _last = -1;
+
+  String getLast4Digits() {
+    return "**** **** **** ${number.substring(number.length - 4)}";
+  }
+
+  int getID() => _id;
+  static int getLastID() => _last;
 }
 
 class OrderData {
