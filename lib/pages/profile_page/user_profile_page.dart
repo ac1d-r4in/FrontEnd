@@ -2,7 +2,6 @@ import 'package:cargo_hub/src/theme/constants.dart';
 import 'package:ru_phone_formatter/ru_phone_formatter.dart';
 import 'package:flutter/services.dart';
 import 'package:email_validator/email_validator.dart';
-import 'package:flutter_credit_card/flutter_credit_card.dart';
 import 'package:cargo_hub/templates.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -18,20 +17,21 @@ class UserProfilePage extends StatefulWidget {
 class _UserProfileState extends State<UserProfilePage> {
   UserInfo info = MyTemplates.user1;
 
-  bool 
-      _enterCode = false,
-      _enterEmailCode = false;
+  bool _enterCode = false, _enterEmailCode = false;
 
-  TextEditingController 
-      _nameController = TextEditingController(),
-      _birthDateController = TextEditingController(),
-      _numberController = TextEditingController(),
-      _emailController = TextEditingController(),
-      _cardNumberController = TextEditingController(),
-      _editNumberController = TextEditingController(),
-      _editEmailController = TextEditingController(),
-      _msgCodeController = TextEditingController(),
-      _letterCodeController = TextEditingController();
+  final Map<String, TextEditingController> _controllers = {
+    'name': TextEditingController(),
+    'birth_date': TextEditingController(),
+    'phone_number': TextEditingController(),
+    'email': TextEditingController(),
+    'card_number': TextEditingController(),
+
+    'edit_phone': TextEditingController(),
+    'msg_code': TextEditingController(),
+
+    'edit_email': TextEditingController(),
+    'letter_code': TextEditingController(),
+  };
 
   void onIncorrectInput(String msgText, BuildContext context) {
     showDialog(
@@ -48,22 +48,32 @@ class _UserProfileState extends State<UserProfilePage> {
   }
 
   bool isValidPhoneNumber(String? value) =>
-    RegExp(r'^((\+7|8) \(\d{3}\) \d{3}-\d{2}-\d{2})$').hasMatch(value ?? '');
+      RegExp(r'^((\+7|8) \(\d{3}\) \d{3}-\d{2}-\d{2})$').hasMatch(value ?? '');
 
   void setNewPhone() {
-    if (_msgCodeController.text == MyTemplates.smsCode) {
-      setState(() => info.number = _msgCodeController.text);
+    if (_controllers['msg_code']!.text == MyTemplates.smsCode) {
+      setState(() => info.number = _controllers['msg_code']!.text);
       Navigator.pop(context);
     }
   }
 
+  void defaultEditing() => setState(() {
+    _controllers['edit_phone']!.text = "";
+    _controllers['edit_email']!.text = "";
+    _controllers['msg_code']!.text = "";
+    _controllers['letter_code']!.text = "";
+
+    _enterCode = false;
+    _enterEmailCode = false;
+  });
+
   @override
   Widget build(BuildContext context) {
-    _nameController.text = info.name;
-    _birthDateController.text = DateFormat('dd.MM.yyyy').format(info.birthDate);
-    _numberController.text = info.number;
-    _emailController.text = info.email;
-    _cardNumberController.text = info.cards
+    _controllers['name']!.text = info.name;
+    _controllers['birth_date']!.text = DateFormat('dd.MM.yyyy').format(info.birthDate);
+    _controllers['phone_number']!.text = info.number;
+    _controllers['email']!.text = info.email;
+    _controllers['card_number']!.text = info.cards
         .firstWhere((element) => element.getID() == info.selectedCard)
         .getLast4Digits();
 
@@ -105,7 +115,7 @@ class _UserProfileState extends State<UserProfilePage> {
                   Expanded(
                     child: TextField(
                       readOnly: true,
-                      controller: _nameController,
+                      controller: _controllers['name']!,
                       decoration: const InputDecoration(
                         border: InputBorder.none,
                         contentPadding: EdgeInsets.only(bottom: -1),
@@ -123,7 +133,7 @@ class _UserProfileState extends State<UserProfilePage> {
                   Expanded(
                       child: TextField(
                     readOnly: true,
-                    controller: _birthDateController,
+                    controller: _controllers['birth_date']!,
                     decoration: const InputDecoration(
                       border: InputBorder.none,
                       focusedBorder: InputBorder.none,
@@ -144,7 +154,7 @@ class _UserProfileState extends State<UserProfilePage> {
                   Expanded(
                     child: TextField(
                       readOnly: true,
-                      controller: _numberController,
+                      controller: _controllers['phone_number']!,
                       inputFormatters: [ruFormatter],
                       decoration: const InputDecoration(
                         border: InputBorder.none,
@@ -164,7 +174,6 @@ class _UserProfileState extends State<UserProfilePage> {
                               title: const Text("Изменить номер телефона:"),
                               content: StatefulBuilder(builder:
                                   (BuildContext context, StateSetter setState) {
-                                
                                 return Column(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
@@ -174,7 +183,7 @@ class _UserProfileState extends State<UserProfilePage> {
                                       children: [
                                         Expanded(
                                           child: TextField(
-                                            controller: _editNumberController,
+                                            controller: _controllers['edit_phone']!,
                                             inputFormatters: [ruFormatter],
                                             style: MyTemplates.defaultTextStyle,
                                             keyboardType: TextInputType.phone,
@@ -204,7 +213,8 @@ class _UserProfileState extends State<UserProfilePage> {
                                           ),
                                         ),
                                         IconButton(
-                                            onPressed: () => isValidPhoneNumber(_editNumberController.text)
+                                            onPressed: () => isValidPhoneNumber(
+                                                    _controllers['edit_phone']!.text)
                                                 ? setState(
                                                     () => _enterCode = true)
                                                 : onIncorrectInput(
@@ -217,7 +227,7 @@ class _UserProfileState extends State<UserProfilePage> {
                                     const Gap(10),
                                     TextField(
                                       enabled: _enterCode,
-                                      controller: _msgCodeController,
+                                      controller: _controllers['msg_code']!,
                                       inputFormatters: [
                                         FilteringTextInputFormatter.digitsOnly,
                                         LengthLimitingTextInputFormatter(4),
@@ -257,10 +267,10 @@ class _UserProfileState extends State<UserProfilePage> {
                                 ),
                                 TextButton(
                                   onPressed: () {
-                                    if (_msgCodeController.text ==
+                                    if (_controllers['msg_code']!.text ==
                                         MyTemplates.smsCode) {
                                       setState(() => info.number =
-                                          _editNumberController.text);
+                                          _controllers['edit_phone']!.text);
                                       Navigator.pop(context);
                                       ScaffoldMessenger.of(context)
                                           .showSnackBar(const SnackBar(
@@ -279,7 +289,7 @@ class _UserProfileState extends State<UserProfilePage> {
                               ],
                             ),
                           ).then((value) {
-                            setState(() {});
+                            setState(() => defaultEditing());
                           }),
                       icon: const Icon(Icons.edit),
                       color: PrimaryColor),
@@ -294,7 +304,7 @@ class _UserProfileState extends State<UserProfilePage> {
                   Expanded(
                     child: TextField(
                       readOnly: true,
-                      controller: _emailController,
+                      controller: _controllers['email']!,
                       decoration: const InputDecoration(
                         border: InputBorder.none,
                         focusedBorder: InputBorder.none,
@@ -323,11 +333,12 @@ class _UserProfileState extends State<UserProfilePage> {
                                       children: [
                                         Expanded(
                                           child: TextField(
-                                            controller: _editEmailController,
+                                            controller: _controllers['edit_email']!,
                                             style: MyTemplates.defaultTextStyle,
-                                            keyboardType: TextInputType.emailAddress,
+                                            keyboardType:
+                                                TextInputType.emailAddress,
                                             textCapitalization:
-                                                TextCapitalization.words,
+                                                TextCapitalization.none,
                                             decoration: InputDecoration(
                                               labelText: "Введите новый адрес",
                                               labelStyle: MyTemplates
@@ -352,13 +363,15 @@ class _UserProfileState extends State<UserProfilePage> {
                                           ),
                                         ),
                                         IconButton(
-                                            onPressed: () => EmailValidator.validate(
-                                                    _editEmailController.text)
-                                                ? setState(
-                                                    () => _enterEmailCode = true)
-                                                : onIncorrectInput(
-                                                    "Некорректный адрес!",
-                                                    context),
+                                            onPressed: () =>
+                                                EmailValidator.validate(
+                                                        _controllers['edit_email']!
+                                                            .text)
+                                                    ? setState(() =>
+                                                        _enterEmailCode = true)
+                                                    : onIncorrectInput(
+                                                        "Некорректный адрес!",
+                                                        context),
                                             icon: const Icon(Icons.check),
                                             color: PrimaryColor),
                                       ],
@@ -366,7 +379,7 @@ class _UserProfileState extends State<UserProfilePage> {
                                     const Gap(10),
                                     TextField(
                                       enabled: _enterEmailCode,
-                                      controller: _letterCodeController,
+                                      controller: _controllers['letter_code']!,
                                       style: MyTemplates.defaultTextStyle,
                                       textCapitalization:
                                           TextCapitalization.words,
@@ -401,10 +414,11 @@ class _UserProfileState extends State<UserProfilePage> {
                                 ),
                                 TextButton(
                                   onPressed: () {
-                                    if (_letterCodeController.text ==
+                                    if (_controllers['letter_code']!.text ==
                                         MyTemplates.letterCode) {
                                       setState(() => info.email =
-                                          _editEmailController.text.toLowerCase());
+                                          _controllers['edit_email']!.text
+                                              .toLowerCase());
                                       Navigator.pop(context);
                                       ScaffoldMessenger.of(context)
                                           .showSnackBar(const SnackBar(
@@ -422,7 +436,7 @@ class _UserProfileState extends State<UserProfilePage> {
                               ],
                             ),
                           ).then((value) {
-                            setState(() {});
+                            setState(() => defaultEditing());
                           }),
                       icon: const Icon(Icons.edit),
                       color: PrimaryColor),
@@ -430,14 +444,14 @@ class _UserProfileState extends State<UserProfilePage> {
               ),
               Row(
                 children: [
-                  Text("Номер курты: ",
+                  Text("Номер карты: ",
                       style: MyTemplates.defaultTextStyle
                           .copyWith(fontWeight: FontWeight.bold)),
                   const Gap(10),
                   Expanded(
                       child: TextField(
                     readOnly: true,
-                    controller: _cardNumberController,
+                    controller: _controllers['card_number']!,
                     decoration: const InputDecoration(
                       border: InputBorder.none,
                       focusedBorder: InputBorder.none,
@@ -474,29 +488,14 @@ class _UserProfileState extends State<UserProfilePage> {
                               ),
                               actions: [
                                 TextButton(
-                                  child: const Text("Добавить способ оплаты"),
-                                  onPressed: () {
-                                    Navigator.push(context, MaterialPageRoute(
-                                      builder: (BuildContext context) {
-                                        return Scaffold(
-                                          appBar: AppBar(
-                                              title: const Text(
-                                                  'Добавить способ оплаты')),
-                                          body: CreditCardWidget(
-                                            cardNumber: "",
-                                            expiryDate: "",
-                                            cardHolderName: "",
-                                            cvvCode: "",
-                                            showBackView:
-                                                false, //true when you want to show cvv(back) view
-                                            onCreditCardWidgetChange:
-                                                (CreditCardBrand
-                                                    brand) {}, // Callback for anytime credit card brand is changed
-                                          ),
-                                        );
-                                      },
-                                    ));
-                                  },
+                                  child: Text("Отмена",
+                                      style: TextStyle(color: PrimaryColor)),
+                                  onPressed: () => Navigator.pop(context),
+                                ),
+                                TextButton(
+                                  child: Text("Добавить",
+                                    style: TextStyle(color: PrimaryColor)),
+                                  onPressed: () {}
                                 ),
                               ],
                             ),
