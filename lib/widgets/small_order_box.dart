@@ -54,17 +54,6 @@ class SmallOrderBox extends StatelessWidget{
         Center(
           child: ElevatedButton(
             onPressed: () {
-              // Navigator.push(context, MaterialPageRoute(builder: (BuildContext context) {
-              //   return Scaffold(
-              //     appBar: AppBar(
-              //       toolbarHeight: appBarHeight,
-              //       title: const Text('---'),
-              //     ),
-              //     body: BigOrderBox(info: info, back: (){
-              //       Navigator.pop(context);
-              //     }),
-              //   );
-              // }));
               Navigator.push(context, MaterialPageRoute(
                 builder: (BuildContext context) {
                   return Scaffold(

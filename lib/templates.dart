@@ -88,6 +88,9 @@ class MyTemplates {
       ),
     ]
   );
+
+  static const String smsCode = "1488";
+  static const String letterCode = "P1ZD4";
 }
 
 
@@ -134,8 +137,8 @@ class UserInfo {
     required this.cards,
   });
 
-  void changeSelectedCard(int id){  // ???
-    if(cards.contains((e) => e.getID() == id)){
+  void changeSelectedCard(int id){
+    if(cards.any((element) => element.getID() == id)){
       selectedCard = id;
     }
   }
@@ -165,7 +168,6 @@ class CardInfo{
     return "**** **** **** ${number.substring(number.length-4)}";
   }
 
-  int getID(){
-    return _id;
-  }
+  int getID() => _id;
+  static int getLastID() => _last;
 }

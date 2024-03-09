@@ -45,6 +45,7 @@ dependencies:
   path: ^1.8.3
   ru_phone_formatter: ^1.0.1
   email_validator: ^2.1.17
+  flutter_credit_card: ^4.0.1
 
 dev_dependencies:
   flutter_test:
