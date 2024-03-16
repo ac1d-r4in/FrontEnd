@@ -1,8 +1,6 @@
 import 'package:cargo_hub/widgets/refresh_widget.dart';
 import 'package:cargo_hub/widgets/small_order_box.dart';
 import 'package:cargo_hub/src/templates.dart';
-import 'package:cargo_hub/src/theme/constants.dart';
-
 import 'package:flutter/material.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
@@ -37,7 +35,7 @@ class _CurrentOrdersPageState extends State<CurrentOrdersPage> {
         )
       : Scaffold(
           appBar: AppBar(
-            toolbarHeight: appBarHeight,
+            //toolbarHeight: appBarHeight,
             title: const Text('Текущие заказы'),
           ),
           body: RefreshWidget(

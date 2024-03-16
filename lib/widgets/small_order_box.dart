@@ -57,7 +57,7 @@ class SmallOrderBox extends StatelessWidget {
                       PageRouteBuilder(
                           pageBuilder: (_, __, ___) => Scaffold(
                                 appBar: AppBar(
-                                  title: const Text('Заказ 1488'),
+                                  title: const Text('Заказ'),
                                   toolbarHeight: appBarHeight,
                                 ),
                                 body: Center(

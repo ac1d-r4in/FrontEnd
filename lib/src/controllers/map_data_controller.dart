@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:ui';
-
 import 'package:cargo_hub/widgets/order_marker_widget.dart';
 import 'package:cargo_hub/src/templates.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -15,7 +14,7 @@ class MapDataController {
   bool rigging = false;
   bool toolsForDisassembly = false;
 
-  OrderMarkerWidget orderMarker = const OrderMarkerWidget();
+  OrderMarkerWidget orderMarker = const OrderMarkerWidget(markers: []);
 
   List<Marker> ordersMarkers = [];
   List<OrderData> ordersData = [];

@@ -28,11 +28,11 @@ class MyTemplates {
   static List<OrderInfo> ordersInfo = <OrderInfo>[
     OrderInfo(
       date: DateTime.now(),
-      title: "Вынос квартиры 5500 3 человека (незаконно)",
-      addrFrom: "Улица Пушкина 1 корпус блять 2 нахуй",
+      title: "Перевозка шкафов 5500 3 человека",
+      addrFrom: "Улица Пушкина 1 корпус 2",
       addrTo: "Дом Колотушкина 2",
       description:
-          "Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.Надо забрать холодильник теливизор все прочие ценные вещи быстро и нужен + 1 человек что бы настреме стоял.",
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Risus ultricies tristique nulla aliquet enim tortor at auctor urna. Massa eget egestas purus viverra accumsan in. Iaculis nunc sed augue lacus viverra vitae congue eu consequat. At imperdiet dui accumsan sit amet nulla. Cursus sit amet dictum sit. Tempor nec feugiat nisl pretium fusce. Urna molestie at elementum eu facilisis sed odio morbi. Arcu non sodales neque sodales ut. Justo nec ultrices dui sapien eget mi proin. Pellentesque sit amet porttitor eget dolor morbi non arcu risus. Vestibulum lorem sed risus ultricies tristique nulla aliquet. Enim ut tellus elementum sagittis vitae et leo. Quis blandit turpis cursus in. Molestie nunc non blandit massa enim nec dui.",
       clientName: "Фикалис А.П.",
       clientNumber: "+79991488228",
       images: [
@@ -42,12 +42,12 @@ class MyTemplates {
     ),
     OrderInfo(
       date: DateTime.now(),
-      title: "Заказ 1488р перевозка скибиди туалет это просто полный пиздец",
+      title: "Заказ 1500р перевозка 7 парт",
       addrFrom: "Улица Яхтенная дом 9 корпу 1",
-      addrTo: "Улица яхтенная дом 9 корпус 2",
+      addrTo: "Улица Яхтенная дом 9 корпус 2",
       description:
-          "Перевезти туалет достаточно необычный нужны люди с крепкой психикой!!",
-      clientName: "Камера М.Н.",
+          "Позвонил постоянный клиент. Грустный. Сказал, что парты его сыну больше не понадобятся. Зачем ему 7 парт?",
+      clientName: "Грустный-Мужик З.Д.",
       clientNumber: "+79991488228",
       images: [
         // Image.network('https://www.funnyart.club/uploads/posts/2023-04/1682882828_funnyart-club-p-zimnii-rassvet-foto-21.jpg')
@@ -58,7 +58,7 @@ class MyTemplates {
       title: "Новый заказ перевезти холодильник 6000р",
       addrFrom: "Валдайская резиденция бункер 1",
       addrTo: "Мавзолей Ленина Красная Площадь",
-      description: "внутрь холодильника не заглядывать",
+      description: "Срочный заказ на перевоз холодильлника",
       clientName: "Удмурт В.В.",
       clientNumber: "+79991488228",
       images: [
@@ -185,3 +185,145 @@ class OrderData {
       required this.latitude,
       required this.longitude});
 }
+
+class StatisticsData {
+  DateTime date;
+  double reward;
+  int ordersDone;
+  StatisticsData(
+      {required this.date, required this.ordersDone, required this.reward});
+}
+
+List<StatisticsData> basicStatisticTestData = [
+  StatisticsData(date: DateTime(2024, 3, 13), ordersDone: 3, reward: 7328.32),
+  StatisticsData(date: DateTime(2024, 3, 14), ordersDone: 5, reward: 932.54),
+  StatisticsData(date: DateTime(2024, 3, 15), ordersDone: 7, reward: 3248.24),
+  StatisticsData(date: DateTime(2024, 3, 16), ordersDone: 2, reward: 2934.32),
+  StatisticsData(date: DateTime(2024, 3, 17), ordersDone: 4, reward: 9235.21),
+  StatisticsData(date: DateTime(2024, 3, 18), ordersDone: 6, reward: 834.98),
+  StatisticsData(date: DateTime(2024, 3, 19), ordersDone: 1, reward: 7983.69),
+  StatisticsData(date: DateTime(2024, 3, 20), ordersDone: 7, reward: 7987.59)
+];
+
+List<OrderData> ordersData = [
+  OrderData(
+      orderId: '1',
+      orderTitle: '1st order title',
+      orderDate: DateTime.now(),
+      addresFrom: 'Невский проспект, 55',
+      addresTo: 'улица Черняховского, 6/10',
+      discription: '1 order description',
+      requiredNumbersOfMovers: 0,
+      rigging: true,
+      toolsForDisassembly: false,
+      latitude: 59.9356,
+      longitude: 30.3227),
+  OrderData(
+      orderId: '2',
+      orderTitle: '1nd order title',
+      orderDate: DateTime.now(),
+      addresFrom: 'Фонтанка, 26',
+      addresTo: 'Разъезжая улица, 4',
+      discription: '2 order description',
+      requiredNumbersOfMovers: 1,
+      rigging: false,
+      toolsForDisassembly: true,
+      latitude: 59.9317,
+      longitude: 30.3534),
+  OrderData(
+      orderId: '3',
+      orderTitle: '3rd order title',
+      orderDate: DateTime.now(),
+      addresFrom: 'проспект Обуховской обороны, 105',
+      addresTo: 'Невский проспект, 132',
+      discription: '3 order description',
+      requiredNumbersOfMovers: 2,
+      rigging: true,
+      toolsForDisassembly: true,
+      latitude: 59.8663,
+      longitude: 30.5030),
+  OrderData(
+      orderId: '4',
+      orderTitle: '4th order title',
+      orderDate: DateTime.now(),
+      addresFrom: 'проспект Лиговский, 50',
+      addresTo: 'Сапёрный переулок, 14',
+      discription: '4 order description',
+      requiredNumbersOfMovers: 0,
+      rigging: false,
+      toolsForDisassembly: false,
+      latitude: 59.9303,
+      longitude: 30.3639),
+  OrderData(
+      orderId: '5',
+      orderTitle: '5th order title',
+      orderDate: DateTime.now(),
+      addresFrom: 'улица Садовая, 52',
+      addresTo: 'Инженерная улица, 2-4Г',
+      discription: '5 order description',
+      requiredNumbersOfMovers: 1,
+      rigging: true,
+      toolsForDisassembly: true,
+      latitude: 59.9328,
+      longitude: 30.3348),
+  OrderData(
+      orderId: '6',
+      orderTitle: '6th order title',
+      orderDate: DateTime.now(),
+      addresFrom: 'Дальневосточный проспект, 1к3',
+      addresTo: 'Зверинская улица, 36',
+      discription: '6 order description',
+      requiredNumbersOfMovers: 2,
+      rigging: false,
+      toolsForDisassembly: false,
+      latitude: 59.915909,
+      longitude: 30.421128),
+  OrderData(
+      orderId: '7',
+      orderTitle: '7th order title',
+      orderDate: DateTime.now(),
+      addresFrom: 'Большая Монетная улица, 16к45Ю',
+      addresTo: 'Большая Монетная улица, 16к30',
+      discription: '7 order description',
+      requiredNumbersOfMovers: 0,
+      rigging: true,
+      toolsForDisassembly: false,
+      latitude: 59.963033,
+      longitude: 30.317807),
+  OrderData(
+      orderId: '8',
+      orderTitle: '8th order title',
+      orderDate: DateTime.now(),
+      addresFrom: 'улица Чапыгина, 6',
+      addresTo: 'Выборгская улица, 10к1',
+      discription: '8 order description',
+      requiredNumbersOfMovers: 1,
+      rigging: false,
+      toolsForDisassembly: false,
+      latitude: 59.973744,
+      longitude: 30.308591),
+  OrderData(
+      orderId: '9',
+      orderTitle: '9th order title',
+      orderDate: DateTime.now(),
+      addresFrom: 'жилой комплекс Кантемировская 11',
+      addresTo: 'улица Комсомола, 1-3АЦ',
+      discription: '9 order description',
+      requiredNumbersOfMovers: 2,
+      rigging: true,
+      toolsForDisassembly: true,
+      latitude: 59.981060,
+      longitude: 30.338940),
+  OrderData(
+      orderId: '10',
+      orderTitle: '10th order title',
+      orderDate: DateTime.now(),
+      addresFrom: 'Торжковская улица, 15',
+      addresTo: 'улица Красного Текстильщика, 9-11',
+      discription: '10 order description',
+      requiredNumbersOfMovers: 0,
+      rigging: false,
+      toolsForDisassembly: true,
+      latitude: 59.991115,
+      longitude: 30.318752)
+];

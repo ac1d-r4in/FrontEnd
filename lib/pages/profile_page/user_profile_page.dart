@@ -74,7 +74,7 @@ class _UserProfileState extends State<UserProfilePage> {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
-        toolbarHeight: appBarHeight,
+        //toolbarHeight: appBarHeight,
         title: const Text('Профиль'),
       ),
       body: CustomScrollView(
@@ -141,11 +141,11 @@ class _UserProfileState extends State<UserProfilePage> {
                     ],
                   ),
                   const Gap(10),
-                  Text("Номер телефона: ",
-                      style: MyTemplates.defaultTextStyle
-                          .copyWith(fontWeight: FontWeight.bold)),
                   Row(
                     children: [
+                      Text("Телефон: ",
+                          style: MyTemplates.defaultTextStyle
+                              .copyWith(fontWeight: FontWeight.bold)),
                       Expanded(
                         child: TextField(
                           readOnly: true,

@@ -1,7 +1,9 @@
 import 'dart:io';
 import 'package:cargo_hub/src/theme/constants.dart';
 import 'package:cargo_hub/src/templates.dart';
+import 'package:flutter/gestures.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:map_launcher/map_launcher.dart';
 import 'full_screen_image.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/material.dart';
@@ -103,12 +105,6 @@ class _ExpandingBoxState extends State<BigOrderBox> {
                       },
                       icon: const Icon(Icons.call),
                       color: PrimaryColor),
-                  IconButton(
-                      onPressed: () {
-                        Navigator.pop(context);
-                      },
-                      icon: const Icon(Icons.arrow_back),
-                      color: PrimaryColor),
                 ],
               ),
               const Gap(10),
@@ -129,6 +125,39 @@ class _ExpandingBoxState extends State<BigOrderBox> {
               "Назад",
               style: MyTemplates.defaultTextStyle.copyWith(color: Colors.black),
             ));
+  }
+
+  Future<void> openInstalledMap(Coords destination) async {
+    final avaliableMaps = await MapLauncher.installedMaps;
+
+    showModalBottomSheet(
+        context: context,
+        builder: (
+          BuildContext context,
+        ) {
+          return SafeArea(
+              child: Column(
+            children: [
+              Expanded(
+                  child: SingleChildScrollView(
+                child: Wrap(
+                  children: [
+                    for (var map in avaliableMaps)
+                      ListTile(
+                        title: Text(map.mapName),
+                        onTap: () {
+                          map.showMarker(
+                            coords: destination,
+                            title: 'Центральный район',
+                          );
+                        },
+                      )
+                  ],
+                ),
+              ))
+            ],
+          ));
+        });
   }
 
   @override
@@ -181,15 +210,33 @@ class _ExpandingBoxState extends State<BigOrderBox> {
                               style: MyTemplates.defaultTextStyle
                                   .copyWith(fontWeight: FontWeight.bold)),
                           TextSpan(
-                              text: "Погрузка: ",
-                              style: MyTemplates.defaultTextStyle
-                                  .copyWith(fontWeight: FontWeight.bold)),
-                          TextSpan(text: "$addrFrom\n\n"),
+                            text: "Погрузка: ",
+                            style: MyTemplates.defaultTextStyle
+                                .copyWith(fontWeight: FontWeight.bold),
+                          ),
                           TextSpan(
-                              text: "Разгрузка: ",
-                              style: MyTemplates.defaultTextStyle
-                                  .copyWith(fontWeight: FontWeight.bold)),
-                          TextSpan(text: "$addrTo\n\n"),
+                              text: "$addrFrom\n\n",
+                              recognizer: widget.isCurrentOrder
+                                  ? (TapGestureRecognizer()
+                                    ..onTap = () {
+                                      openInstalledMap(
+                                          Coords(59.915909, 30.421128));
+                                    })
+                                  : null),
+                          TextSpan(
+                            text: "Разгрузка: ",
+                            style: MyTemplates.defaultTextStyle
+                                .copyWith(fontWeight: FontWeight.bold),
+                          ),
+                          TextSpan(
+                              text: "$addrTo\n\n",
+                              recognizer: widget.isCurrentOrder
+                                  ? (TapGestureRecognizer()
+                                    ..onTap = () {
+                                      openInstalledMap(
+                                          Coords(59.973744, 30.308591));
+                                    })
+                                  : null),
                           TextSpan(
                               text: "Описание: ",
                               style: MyTemplates.defaultTextStyle
